@@ -1,0 +1,84 @@
+// Ideal non-overlapping phase generator for the all-ideal SDM platform.
+// Reproduces the nominal delays of the transistor RC-delay + gate network
+// (delay_phase=18ns, delay_sum=4ns, delay_quant=8ns, delay_integrate=6ns,
+// 1.75ns p1->p1l skew so the bottom plate opens at 100.90625ns after clk rise):
+//   p1 : clk rising +18ns .. clk falling
+//   p1l: p1 delayed 1.75ns (both edges)
+//   ps : clkb rising +4ns .. next clk rising
+//   pq : clkb rising +8ns .. next clk rising
+//   p2 : clkb rising +24ns .. next clk rising +6ns
+//   prs: p1 OR rst (drives the top-plate sample/reset switches)
+// All phases are forced low while rst is high.
+// Fully event-driven: logic variables change only in @cross/@timer events and
+// transition() is applied exclusively to those piecewise-constant variables,
+// which keeps Spectre's timestep control away from VACOMP-1116 glitches.
+`include "constants.vams"
+`include "disciplines.vams"
+module phase_gen(clk, rst, p1, p1l, p2, ps, pq, prs);
+input clk, rst;
+output p1, p1l, p2, ps, pq, prs;
+electrical clk, rst, p1, p1l, p2, ps, pq, prs;
+parameter real vth = 0.9;
+parameter real vdd = 1.8;
+parameter real tr = 250p from (0:inf];
+parameter real d_phase = 18e-9 from (0:inf];
+parameter real d_sum   = 4e-9  from (0:inf];
+parameter real d_quant = 8e-9  from (0:inf];
+parameter real d_int   = 6e-9  from (0:inf];
+parameter real d_late  = 1.75e-9 from (0:inf];
+parameter real far     = 1e9;
+integer rst_st, l_p1, l_p1l, l_p2, l_ps, l_pq;
+real t_p1r, t_p1f, t_p1lr, t_p1lf, t_p2r, t_p2f, t_psr, t_psf, t_pqr, t_pqf;
+analog begin
+  @(initial_step) begin
+    rst_st = (V(rst) > vth) ? 1 : 0;
+    l_p1 = 0; l_p1l = 0; l_p2 = 0; l_ps = 0; l_pq = 0;
+    t_p1r = far; t_p1f = far; t_p1lr = far; t_p1lf = far;
+    t_p2r = far; t_p2f = far;
+    t_psr = far; t_psf = far; t_pqr = far; t_pqf = far;
+  end
+
+  @(cross(V(rst) - vth, +1)) begin
+    rst_st = 1;
+    l_p1 = 0; l_p1l = 0; l_p2 = 0; l_ps = 0; l_pq = 0;
+  end
+  @(cross(V(rst) - vth, -1)) rst_st = 0;
+
+  @(cross(V(clk) - vth, +1)) begin
+    // clk rising == clkb falling
+    t_p1r = $abstime + d_phase;  // p1 rising edge (gated by rst at fire time)
+    t_p2f = $abstime + d_int;    // p2 falls d_int after clkb falls
+    t_psf = $abstime;            // ps/pq fall with clkb
+    t_pqf = $abstime;
+  end
+  @(cross(V(clk) - vth, -1)) begin
+    // clk falling == clkb rising
+    t_p1f  = $abstime;                       // p1 falls with clk
+    t_p1lf = $abstime + d_late;
+    t_psr  = $abstime + d_sum;
+    t_pqr  = $abstime + d_quant;
+    t_p2r  = $abstime + d_phase + d_int;
+  end
+
+  @(timer(t_p1r)) if (!rst_st) begin
+    l_p1 = 1;
+    t_p1lr = $abstime + d_late;   // p1l is a delayed copy of p1
+  end
+  @(timer(t_p1f))  l_p1 = 0;
+  @(timer(t_p1lr)) l_p1l = 1;
+  @(timer(t_p1lf)) l_p1l = 0;
+  @(timer(t_psr)) if (!rst_st) l_ps = 1;
+  @(timer(t_psf))  l_ps = 0;
+  @(timer(t_pqr)) if (!rst_st) l_pq = 1;
+  @(timer(t_pqf))  l_pq = 0;
+  @(timer(t_p2r)) if (!rst_st) l_p2 = 1;
+  @(timer(t_p2f))  l_p2 = 0;
+
+  V(p1)  <+ transition(vdd * l_p1, 0, tr, tr);
+  V(p1l) <+ transition(vdd * l_p1l, 0, tr, tr);
+  V(p2)  <+ transition(vdd * l_p2, 0, tr, tr);
+  V(ps)  <+ transition(vdd * l_ps, 0, tr, tr);
+  V(pq)  <+ transition(vdd * l_pq, 0, tr, tr);
+  V(prs) <+ transition(vdd * ((rst_st || l_p1) ? 1 : 0), 0, tr, tr);
+end
+endmodule

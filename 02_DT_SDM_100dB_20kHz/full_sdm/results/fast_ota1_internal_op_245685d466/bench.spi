@@ -1,0 +1,22 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/fast_ota1_internal_op_245685d466/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+IREF vdd iref 35u
+VPOS ip 0 .9
+VNEG im 0 .9
+XOta 0 iref vdd im ip vcm on op ota1
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+op
+wrdata operating.dat  @m.xota.minp[vgs] @m.xota.minp[vds] @m.xota.minp[vdsat] @m.xota.minp[gm] @m.xota.minp[gds] @m.xota.minp[cgg] @m.xota.minp[cgd] @m.xota.minp[cgs] @m.xota.minn[vgs] @m.xota.minn[vds] @m.xota.minn[vdsat] @m.xota.minn[gm] @m.xota.minn[gds] @m.xota.minn[cgg] @m.xota.minn[cgd] @m.xota.minn[cgs] @m.xota.mncp[vgs] @m.xota.mncp[vds] @m.xota.mncp[vdsat] @m.xota.mncp[gm] @m.xota.mncp[gds] @m.xota.mncp[cgg] @m.xota.mncp[cgd] @m.xota.mncp[cgs] @m.xota.mncn[vgs] @m.xota.mncn[vds] @m.xota.mncn[vdsat] @m.xota.mncn[gm] @m.xota.mncn[gds] @m.xota.mncn[cgg] @m.xota.mncn[cgd] @m.xota.mncn[cgs] @m.xota.mpcn[vgs] @m.xota.mpcn[vds] @m.xota.mpcn[vdsat] @m.xota.mpcn[gm] @m.xota.mpcn[gds] @m.xota.mpcn[cgg] @m.xota.mpcn[cgd] @m.xota.mpcn[cgs] @m.xota.mpcp[vgs] @m.xota.mpcp[vds] @m.xota.mpcp[vdsat] @m.xota.mpcp[gm] @m.xota.mpcp[gds] @m.xota.mpcp[cgg] @m.xota.mpcp[cgd] @m.xota.mpcp[cgs] @m.xota.mptn[vgs] @m.xota.mptn[vds] @m.xota.mptn[vdsat] @m.xota.mptn[gm] @m.xota.mptn[gds] @m.xota.mptn[cgg] @m.xota.mptn[cgd] @m.xota.mptn[cgs] @m.xota.mptp[vgs] @m.xota.mptp[vds] @m.xota.mptp[vdsat] @m.xota.mptp[gm] @m.xota.mptp[gds] @m.xota.mptp[cgg] @m.xota.mptp[cgd] @m.xota.mptp[cgs] @m.xota.mtail[vgs] @m.xota.mtail[vds] @m.xota.mtail[vdsat] @m.xota.mtail[gm] @m.xota.mtail[gds] @m.xota.mtail[cgg] @m.xota.mtail[cgd] @m.xota.mtail[cgs]
+quit
+.endc
+.end

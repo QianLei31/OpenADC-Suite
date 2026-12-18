@@ -1,0 +1,61 @@
+{
+  "order": 3,
+  "quantizer_bits": 3,
+  "fs_Hz": 5120000.0,
+  "BW_Hz": 20000.0,
+  "VDD_V": 1.8,
+  "VCM_V": 0.9,
+  "VREFP_V": 1.3,
+  "VREFN_V": 0.5,
+  "IREF_uA": [
+    35,
+    3,
+    1.5
+  ],
+  "integrator_coefficients": [
+    0.5,
+    1.9181098144002393,
+    0.5019697068237571
+  ],
+  "ota1_input_geometry_scale": 12,
+  "ota1_load_geometry_scale": 7,
+  "quantizer_geometry_scale_down": 8,
+  "sum_small_clamp": true,
+  "quantizer_tail_strength": 1.5,
+  "quantizer_tail_dimensions_um": [
+    0.5,
+    1.3333333333333333
+  ],
+  "integration_phase_shifted": true,
+  "integration_phase_delay_R_ohm": 60000,
+  "integrator_capacitances_pF": {
+    "Cs": [
+      20,
+      2,
+      0.5
+    ],
+    "Ci": [
+      36.578,
+      0.9398836221291664,
+      0.9526471288991495
+    ]
+  },
+  "ci_settling_compensation_factors": [
+    0.91445,
+    0.9014,
+    0.9564
+  ],
+  "bootstrap_later_off_clamp_scale": 2,
+  "feedforward_weights": [
+    1,
+    2.660860998924032,
+    0.773365451897997,
+    0.33583780779711936
+  ],
+  "passive_sum_divisor": 4.770064258619149,
+  "input_peak_V": 0.4,
+  "target_SNDR_dB": 100,
+  "status": "Interface and timing corrections verified; complete 320-clock functional regression passed. 100dB SNDR NOT verified.",
+  "DWA_implemented": true,
+  "netlist_sha256": "0c86bb88ac579218a4dd3af60d936fc400a6739a5ecf46252541ee0fe1489e23"
+}

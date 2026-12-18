@@ -1,0 +1,1 @@
+{"params": {"name": "evaluate_matlab_code", "arguments": {"code": "P=sar16_config('ideal'); P.N=1024; P.warmup=16; P.toneBin=461; R=run_sar16(P,'ideal_1024'); P=sar16_config('target'); P.N=1024; P.toneBin=461; P.calM=64; P.trimN=64; R=run_sar16(P,'target_M64_1024'); disp(R.metrics);", "project_path": "E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink"}}}

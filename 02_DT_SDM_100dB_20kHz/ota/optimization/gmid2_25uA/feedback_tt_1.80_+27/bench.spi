@@ -1,0 +1,47 @@
+* SDM first-integrator OTA characterization
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/ota/optimization/gmid2_25uA.spi"
+.options reltol=2e-5 abstol=1e-12 vntol=1e-7 gmin=1e-12 method=gear
+.temp 27
+.param supply=1.8 vcm=0.9
+.param cs=2e-11 ci=1.68748096704e-11 cp=1.68748096704e-12 cl=2e-12
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref 2.5e-05
+VCM vocm vss {vcm}
+
+VDIFF vid vss DC 0 AC 1 PWL(0 0 200n 0 201n 0.323996345672 601n 0.323996345672 602n 0 1u 0)
+EIP srcp vocm vid vss 0.5
+EIN srcn vocm vid vss -0.5
+CSP srcp vinp {cs}
+CSN srcn vinn {cs}
+CFP outn vinp {ci}
+CFN outp vinn {ci}
+CPP vinp vss {cp}
+CPN vinn vss {cp}
+LBP vocm vinp 1G
+LBN vocm vinn 1G
+XOTA vss iref vdd vinn vinp vocm outn outp ota_stage1
+CLP outp vss {cl}
+CLN outn vss {cl}
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 1G
+let response=v(outp)-v(outn)
+let real_response=real(response)
+let imag_response=imag(response)
+wrdata closed_ac.dat real_response imag_response
+noise v(outp,outn) VDIFF dec 100 1 1G
+setplot noise1
+wrdata closed_noise.dat onoise_spectrum inoise_spectrum
+tran 100p 1u 0 200p
+let diff=v(outp)-v(outn)
+let cm=(v(outp)+v(outn))/2
+let virtual_diff=v(vinp)-v(vinn)
+wrdata settling.dat diff cm virtual_diff
+quit
+.endc
+.end

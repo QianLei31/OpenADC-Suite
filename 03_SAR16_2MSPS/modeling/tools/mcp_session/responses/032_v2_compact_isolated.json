@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "### 为模型编译快速加速模式目标: sar16_time_domain\n### 已成功编译模型 sar16_time_domain 的快速加速目标\n\n编译摘要\n\n编译的顶层模型快速加速目标:\n\n模型                 操作           重新编译原因        \n==============================================\nsar16_time_domain  代码已生成并完成编译。  代码生成信息文件不存在。  \n\n编译了 1 个模型，共 1 个模型(0 个模型已经是最新的)\n编译持续时间: 0h 0m 31.896s\nv2/static_simulink_final: 369.37 s; corrected reverse 0, weighted reverse 76, unobserved 2, projected 900, recovered 0\n                        backend: 'Simulink rapid-accelerator, compact logger'\n                        samples: 529532\n       primary_code_differences: 0\n    comparison_word_differences: 0\n\n"
+    }
+  ]
+}

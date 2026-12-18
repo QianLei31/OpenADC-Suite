@@ -1,0 +1,264 @@
+
+Spectre (R) Circuit Simulator
+Version 21.1.0.612.isr15 64bit -- 10 Jan 2023
+Copyright (C) 1989-2022 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: eda_user   Host: sim_host   HostID: REDACTED   PID: 31419
+Memory  available: 377.9836 GB  physical: 405.4598 GB
+Linux   : CentOS Linux release 7.9.2009 (Core)
+CPU Type: Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz
+        Socket: Processors [Frequency] (Hyperthreaded Processor)
+        0:       0 [1294.2] ( 20 ),  1 [2243.7] ( 21 ),  2 [2600.0] ( 22 )
+                 3 [2599.9] ( 23 ),  4 [2600.0] ( 24 ),  5 [2184.3] ( 25 )
+                 6 [2600.0] ( 26 ),  7 [1897.1] ( 27 ),  8 [1799.5] ( 28 )
+                 9 [2084.0] ( 29 )
+        1:      10 [1200.1] ( 30 ), 11 [1879.3] ( 31 ), 12 [1531.0] ( 32 )
+                13 [1878.2] ( 33 ), 14 [2658.0] ( 34 ), 15 [2156.1] ( 35 )
+                16 [2682.8] ( 36 ), 17 [2601.1] ( 37 ), 18 [2672.4] ( 38 )
+                19 [2300.0] ( 39 )
+        
+System load averages (1min, 5min, 15min) : 21.8 %, 27.7 %, 28.9 %
+Hyperthreading is enabled
+HPC is enabled
+
+
+Simulating `input.scs' on Typhoon at 12:42:35 AM, Tue Sep 29, 2026 (process id: 31419).
+Current working directory: /tmp/sim_work/CT_DSM_100dB_20kHz/review_ct/fullsym_N8192_noise_fast_s2
+Command line:
+    /eda/cadence/SPECTRE211/tools/bin/spectre -64 input.scs +aps +mt=8  \
+        -format psfascii -raw psf +log spectre.log
+
+Licensing Information:
+[00:42:36.258425] Configured Lic search path (21.01-s002): 27000@QINQIONG
+
+Licensing Information:
+[00:42:36.306890] Periodic Lic check successful
+
+Loading /eda/cadence/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libinfineon_sh.so ...
+Loading /eda/cadence/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libphilips_o_sh.so ...
+Loading /eda/cadence/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libphilips_sh.so ...
+Loading /eda/cadence/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libsparam_sh.so ...
+Loading /eda/cadence/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libstmodels_sh.so ...
+Reading file:  /tmp/sim_work/CT_DSM_100dB_20kHz/review_ct/fullsym_N8192_noise_fast_s2/input.scs
+Reading file:  /eda/cadence/SPECTRE211/tools.lnx86/spectre/etc/configs/spectre.cfg
+Reading file:  /tmp/sim_work/CT_DSM_100dB_20kHz/review_ct/fullsym_N8192_noise_fast_s2/quantizer_va.va
+Reading file:  /eda/cadence/SPECTRE211/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /eda/cadence/SPECTRE211/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading file:  /tmp/sim_work/CT_DSM_100dB_20kHz/review_ct/fullsym_N8192_noise_fast_s2/dac_driver_va.va
+Time for NDB Parsing: CPU = 291.417 ms, elapsed = 427.397 ms.
+Time accumulated: CPU = 379.519 ms, elapsed = 427.402 ms.
+Peak resident memory used = 102 Mbytes.
+
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SFE-106): "input.scs" 15573: Parameter `trannoise', specified for analysis `tran', has been ignored because it is an invalid analysis parameter. Specify a valid analysis parameter and rerun the simulation. Type `spectre -h tran' to get more information on valid tran analysis parameters.
+
+Time for Elaboration: CPU = 212.369 ms, elapsed = 106.183 ms.
+Time accumulated: CPU = 592.197 ms, elapsed = 533.739 ms.
+Peak resident memory used = 114 Mbytes.
+
+
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-8527): There are some nodes and instances removed from the netlist topology check. Check the circuit and correct the topology. Or use preserve_inst to keep them if necessary.
+
+***********************************************
+  Total removed instances 1 ( dangling 1, terminals connected together 0)  
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-8529): Dangling instance. VCM is removed.
+
+
+  Total removed nodes 1 ( dangling nodes 1, floating nodes 0 )
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-8530): Dangling node. cm is removed.
+
+***********************************************
+Time for EDB Visiting: CPU = 61.491 ms, elapsed = 30.746 ms.
+Time accumulated: CPU = 654.017 ms, elapsed = 564.648 ms.
+Peak resident memory used = 118 Mbytes.
+
+
+Notice from spectre during topology check.
+    Only one connection to node `code'.
+
+
+Global user options:
+            vabstol = 1e-08
+            iabstol = 1e-12
+               gmin = 1e-15
+               temp = 27
+               save = selected
+             reltol = 1e-05
+               tnom = 27
+
+Scoped user options:
+
+Circuit inventory:
+              nodes 544
+              bsim4 1038  
+          capacitor 38    
+            isource 16    
+           resistor 110   
+               vcvs 3     
+            vsource 14    
+
+Analysis and control statement inventory:
+               tran 1     
+
+Output statements:
+             .probe 0     
+           .measure 0     
+               save 1     
+
+
+Notice from spectre during initial setup.
+    APS enabled.
+
+Licensing Information:
+[00:42:36.257882] Periodic Lic check successful
+
+
+Notice from spectre.
+    Multithreading enabled: 8 threads in the system with 40 available processors.
+
+Time for parsing: CPU = 381.895 ms, elapsed = 220.122 ms.
+Time accumulated: CPU = 1.03622 s, elapsed = 784.924 ms.
+Peak resident memory used = 130 Mbytes.
+
+~~~~~~~~~~~~~~~~~~~~~~
+Pre-Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~
+   -   (APS) Multi-threading. The recommended number of threads is 8, consider adding +mt=8 on command line.
+~~~~~~~~~~~~~~~~~~~~~~
+
+Notice from spectre during transient analysis `tran'.
+    Specified 'noisefmin' is smaller than 1/stop time. 'noisefmin' has been changed to 555.556 Hz.
+
+
+*************************************************
+Transient Analysis `tran': time = (0 s -> 1.8 ms)
+*************************************************
+Trying `homotopy = gmin' for initial conditions.
+Trying `homotopy = source' for initial conditions.
+
+Notice from spectre during IC analysis, during transient analysis `tran'.
+    Bad pivoting is found during DC analysis. Option dc_pivot_check=yes is recommended for possible improvement of convergence.
+
+DC simulation time: CPU = 11.3274 s, elapsed = 1.86145 s.
+
+Opening the PSFASCII file psf/tran.tran.tran ...
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 1.8 ms
+    step = 1.8 us
+    maxstep = 2 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 10e-06
+    abstol(V) = 10 nV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = gear2only
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 fS
+    rabsshort = 1 mOhm
+    trannoisemethod = default
+    noisefmax = 30 MHz
+    noisefmin = 555.556 Hz
+    noiseseed = 2
+
+
+Output and IC/nodeset summary:
+                 save   9       (voltage)
+
+.
+
+Warning from spectre at time = 14.083 us during transient analysis `tran'.
+    WARNING (SPECTRE-16780): LTE tolerance was temporarily relaxed to step over a discontinuity in the signal: XDWA.XB7.n. Check the design or use '+diagnose' to get more information.
+Warning from spectre at time = 21.7002 us during transient analysis `tran'.
+    WARNING (SPECTRE-16780): LTE tolerance was temporarily relaxed to step over a discontinuity in the signal: XDWA.XB7.n. Check the design or use '+diagnose' to get more information.
+
+..
+
+Warning from spectre at time = 42.5988 us during transient analysis `tran'.
+    WARNING (SPECTRE-16780): LTE tolerance was temporarily relaxed to step over a discontinuity in the signal: XDWA.XX2.XB.MP:int_b. Check the design or use '+diagnose' to get more information.
+
+....
+
+Warning from spectre at time = 100.216 us during transient analysis `tran'.
+    WARNING (SPECTRE-16780): LTE tolerance was temporarily relaxed to step over a discontinuity in the signal: XDWA.XCB.n. Check the design or use '+diagnose' to get more information.
+
+.....
+
+Warning from spectre at time = 119.731 us during transient analysis `tran'.
+    WARNING (SPECTRE-16780): LTE tolerance was temporarily relaxed to step over a discontinuity in the signal: XDWA.XCB.n. Check the design or use '+diagnose' to get more information.
+        Further occurrences of this warning will be suppressed.
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             24540933
+
+Maximum value achieved for any signal of each quantity: 
+V: V(code) = 7.019 V
+I: I(VDDA:p) = 13.92 mA
+If your circuit contains signals of the same quantity that are vastly different in size (such as high voltage circuitry combined with low voltage control circuitry), you should consider specifying global option `bin_relref=yes'.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Post-Transient Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   -   To further speed up simulation, consider
+          add ++aps on command line
+   -   Non-default settings that could significantly slow down simulation
+          maxstep = 2 ns, default 36 us
+          reltol = 10e-06, default 1e-03
+          abstol(V) = 10 nV, default 1 uV
+          gmin = 1 fS, default 1 pS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+During simulation, the CPU load for active processors is :
+         0 (50.7 %)      1 (45.6 %)      2 (41.1 %)      3 (41.8 %)
+         4 (42.1 %)      5 (42.4 %)      6 (40.4 %)      7 (42.5 %)
+         8 (43.2 %)      9 (43.7 %)     10 (45.8 %)     11 (46.2 %)
+        12 (47.9 %)     13 (49.7 %)     14 (46.8 %)     15 (46.2 %)
+        16 (44.0 %)     17 (46.4 %)     18 (46.0 %)     19 (44.0 %)
+        20 (59.5 %)     21 (66.6 %)     22 (65.1 %)     23 (67.2 %)
+        24 (67.1 %)     25 (68.0 %)     26 (69.8 %)     27 (68.3 %)
+        28 (68.5 %)     29 (68.1 %)     30 (53.1 %)     31 (52.2 %)
+        32 (50.7 %)     33 (48.6 %)     34 (51.0 %)     35 (52.5 %)
+        36 (54.2 %)     37 (51.6 %)     38 (52.6 %)     39 (55.0 %)
+        Total: 2086.1%
+Initial condition solution time: CPU = 11.3278 s, elapsed = 1.8616 s.
+Intrinsic tran analysis time:    CPU = 217.444 ks, elapsed = 30.386 ks.
+Total time required for tran analysis `tran': CPU = 217.456 ks (2d 12h 24m), elapsed = 30.3878 ks (8h 26m 28s), util. = 716%.
+Time accumulated: CPU = 217.457 ks (2d 12h 24m), elapsed = 30.3887 ks (8h 26m 29s).
+Peak resident memory used = 154 Mbytes.
+
+
+Notice from spectre.
+    41 warnings suppressed.
+
+Licensing Information:
+Lic Summary:
+[09:09:04.001408] cdslmd servers: QINQIONG
+[09:09:04.001408] Feature usage summary:
+[09:09:04.016560]  Virtuoso_MMSIM_CPU_Accelerator  
+[09:09:04.256495]   Virtuoso_Acceler_Parallel_sc  
+
+
+Aggregate audit (9:09:04 AM, Tue Sep 29, 2026):
+Time used: CPU = 217 ks (2d 12h 24m), elapsed = 30.4 ks (8h 26m 29s), util. = 716%.
+Time spent in licensing: elapsed = 21.4 ms.
+Peak memory used = 154 Mbytes.
+Simulation started at: 12:42:35 AM, Tue Sep 29, 2026, ended at: 9:09:04 AM, Tue Sep 29, 2026, with elapsed time (wall clock): 30.4 ks (8h 26m 29s).
+spectre completes with 0 errors, 9 warnings, and 7 notices.

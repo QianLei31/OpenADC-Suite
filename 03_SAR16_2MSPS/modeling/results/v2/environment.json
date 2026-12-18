@@ -1,0 +1,32 @@
+{
+  "release": "2022b",
+  "version": "9.13.0.2049777 (R2022b)",
+  "arch": "win64",
+  "execution": "Configured official MathWorks MATLAB MCP",
+  "toolboxes": [
+    {
+      "Name": "MATLAB",
+      "Version": "9.13",
+      "Release": "(R2022b)",
+      "Date": "13-May-2022"
+    },
+    {
+      "Name": "MATLAB Coder",
+      "Version": "5.5",
+      "Release": "(R2022b)",
+      "Date": "13-May-2022"
+    },
+    {
+      "Name": "Simulink",
+      "Version": "10.6",
+      "Release": "(R2022b)",
+      "Date": "13-May-2022"
+    },
+    {
+      "Name": "Simulink Coder",
+      "Version": "9.8",
+      "Release": "(R2022b)",
+      "Date": "13-May-2022"
+    }
+  ]
+}

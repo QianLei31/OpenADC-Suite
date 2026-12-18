@@ -1,0 +1,12 @@
+[警告: The model name 'ct_dsm3' is shadowing another name in the MATLAB workspace or path. Type "which -all ct_dsm3" at the command line to find the other uses of this name. You
+should change the name of the model to avoid problems.] 
+[> 位置：build_simulink (第 6 行)
+位置: run_simulink (第 4 行)] 
+                   SNDR_dB: 116.4757
+            MATLAB_SNDR_dB: 114.3539
+                  delta_dB: 2.1218
+    first_different_sample: 818
+       code_equal_fraction: 0.8132
+                 elapsed_s: 4.4386
+                   samples: 36864
+

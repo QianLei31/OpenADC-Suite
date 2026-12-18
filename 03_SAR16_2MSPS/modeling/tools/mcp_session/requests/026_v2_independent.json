@@ -1,0 +1,1 @@
+{"params": {"name": "evaluate_matlab_code", "arguments": {"code": "startup_sar16; D=static_sar16_v2(fullfile(pwd,'results','v2','target_900k_final.mat'),8,'matlab','v2/static_descending_final',-1); assert(D.corrected.summary.nonmonotonic_steps==0); verify_sar16_seeds_v2;", "project_path": "E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink"}}}

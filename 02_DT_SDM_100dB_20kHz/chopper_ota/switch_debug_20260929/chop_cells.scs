@@ -1,0 +1,18 @@
+// Actual full-v3c chopper-divider cells absent from the E1 snapshot.
+
+subckt dff0 (d clk clkb rst q qb vdd vss)
+XM (d m clkb clk vdd vss) tgsmall 
+XMI (m mb vdd vss) inv 
+XMF (mb mq vdd vss) inv 
+XMFB (mq m clk clkb vdd vss) tgsmall 
+XS (mq s clk clkb vdd vss) tgsmall 
+XSI (s qb vdd vss) inv 
+XSF (qb q vdd vss) inv 
+XSFB (q s clkb clk vdd vss) tgsmall 
+MRM (m rst vss vss) shared_n_6273ea4b95d5e4 l=(1.4999999999999999e-07) w=(1.5999999999999999e-05) nf=(2) ad=(4.6399999999999996e-12) as=(4.6399999999999996e-12) pd=(3.3159999999999994e-05) ps=(3.3159999999999994e-05) nrd=(0.00875) nrs=(0.00875) sa=(0) sb=(0) sd=(0) delvto=((sw_vth0_sky130_fd_pr__nfet_01v8+sw_mm_vth0_sky130_fd_pr__nfet_01v8*mismatch_factor*mc_mm_switch*0/sqrt((0.15)*(16)*(1))+sw_vth0_sky130_fd_pr__nfet_01v8_mc)*(0.008*8/(0.15)+0.992)*(0.035*7/(16)+0.965)*(0.001*56/((16)*(0.15))+0.999))
+MRS (s rst vss vss) shared_n_6273ea4b95d5e4 l=(1.4999999999999999e-07) w=(1.5999999999999999e-05) nf=(2) ad=(4.6399999999999996e-12) as=(4.6399999999999996e-12) pd=(3.3159999999999994e-05) ps=(3.3159999999999994e-05) nrd=(0.00875) nrs=(0.00875) sa=(0) sb=(0) sd=(0) delvto=((sw_vth0_sky130_fd_pr__nfet_01v8+sw_mm_vth0_sky130_fd_pr__nfet_01v8*mismatch_factor*mc_mm_switch*0/sqrt((0.15)*(16)*(1))+sw_vth0_sky130_fd_pr__nfet_01v8_mc)*(0.008*8/(0.15)+0.992)*(0.035*7/(16)+0.965)*(0.001*56/((16)*(0.15))+0.999))
+ends dff0
+subckt buf (a y vdd vss)
+X1 (a n vdd vss) inv 
+X2 (n y vdd vss) invbuf 
+ends buf

@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "              samples: 529532\n            elapsed_s: 242.6755\n             grid_LSB: 0.1250\n            condition: 'Full 1 ns transient engine; deterministic ramp after loading noisy foreground calibration; affine endpoint INL'\n              nominal: [1x1 struct]\n             weighted: [1x1 struct]\n             interval: [1x1 struct]\n     clipped_interval: [1x1 struct]\n    invalid_intervals: 7393\n\n              covered_all_transitions: 1\n                   nonmonotonic_steps: 66\n                     max_backward_LSB: 1\n    unobserved_interior_codes_at_grid: 4\n                          DNL_min_LSB: NaN\n                          DNL_max_LSB: NaN\n                         INL_peak_LSB: NaN\n                       gain_error_ppm: NaN\n                  offset_equivalent_V: NaN\n                      density_min_LSB: -1\n                      density_max_LSB: 1.1302\n                             INL_note: 'Conventional transition INL is undefined for this nonmonotonic transfer; code-density area is reported separately.'\n\n              covered_all_transitions: 1\n                   nonmonotonic_steps: 53\n                     max_backward_LSB: 1\n    unobserved_interior_codes_at_grid: 0\n                          DNL_min_LSB: NaN\n                          DNL_max_LSB: NaN\n                         INL_peak_LSB: NaN\n                       gain_error_ppm: NaN\n                  offset_equivalent_V: NaN\n                      density_min_LSB: -0.8747\n                      density_max_LSB: 0.8796\n                             INL_note: 'Conventional transition INL is undefined for this nonmonotonic transfer; code-density area is reported separately.'\n\n"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+// ---- CT SDM, all loop circuits transistor-level (build_ct_full.py)
+// clocks: comparators at n*Ts, DWA/retiming at n*Ts + 0.1*Ts; reset of the DWA pointer at start
+VQCLK (qclk 0) vsource type=pulse val0=0 val1=1.8 delay=1.952625e-07 rise=100p fall=100p width=9.755625e-08 period=1.953125e-07
+VDCLK (dclk 0) vsource type=pulse val0=0 val1=1.8 delay=2.1479375e-07 rise=100p fall=100p width=9.755625e-08 period=1.953125e-07
+VDCLKB (dclkb 0) vsource type=pulse val0=1.8 val1=0 delay=2.1479375e-07 rise=100p fall=100p width=9.755625e-08 period=1.953125e-07
+VRSTQ (rstq 0) vsource type=pwl wave=[0 1.8 0.5u 1.8 0.5001u 0]
+VRSTI (rsti 0) vsource type=pwl wave=[0 1.8 6.15234375e-07 1.8 6.16234375e-07 0]
+VRSTIB (rstib 0) vsource type=pwl wave=[0 0 6.15234375e-07 0 6.16234375e-07 1.8]
+VREFP (vp 0) vsource dc=1.3 type=dc
+VREFN (vn 0) vsource dc=0.5 type=dc
+// int1 + transistor OTA1 (chopped)
+RIN1 (im fbp) resistor r=5100
+RIP1 (ip fbn) resistor r=5100
+CF1N (x1p fbp) capacitor c=7.65931372549e-11
+CF1P (x1n fbn) capacitor c=7.65931372549e-11
+RDC1N (x1p fbp) resistor r=1e9
+RDC1P (x1n fbn) resistor r=1e9
+XOTA1 (0 iref1 vdda fbp fbn cm x1n x1p chp chpb) ota1_ct
+// int2 / int3
+RIN2 (x1n a2n) resistor r=20000
+RIP2 (x1p a2p) resistor r=20000
+CF2N (x2p a2n) capacitor c=3.87673519194e-11
+CF2P (x2n a2p) capacitor c=3.87673519194e-11
+RDC2N (x2p a2n) resistor r=1e9
+RDC2P (x2n a2p) resistor r=1e9
+XOTA2 (0 iref2 vdda a2n a2p cm x2n x2p vdda 0) ota2_ct
+RIN3 (x2n a3n) resistor r=400000
+RIP3 (x2p a3p) resistor r=400000
+CF3N (x3p a3n) capacitor c=3.44002689603e-12
+CF3P (x3n a3p) capacitor c=3.44002689603e-12
+RDC3N (x3p a3n) resistor r=1e9
+RDC3P (x3n a3p) resistor r=1e9
+XOTA3 (0 iref3 vdda a3n a3p cm x3n x3p vdda 0) ota3_ct
+// integrator reset switches (DT tgsmall, N 4/0.15 + P 8/0.15)
+XRS1N (x1p fbp rsti rstib vdda 0) tgsmall
+XRS1P (x1n fbn rsti rstib vdda 0) tgsmall
+XRS2N (x2p a2n rsti rstib vdda 0) tgsmall
+XRS2P (x2n a2p rsti rstib vdda 0) tgsmall
+XRS3N (x3p a3n rsti rstib vdda 0) tgsmall
+XRS3P (x3n a3p rsti rstib vdda 0) tgsmall
+// active summer (ELD from the unit driver outputs, see below)
+RS1N (x1n sgn) resistor r=71945.8512225
+RS1P (x1p sgp) resistor r=71945.8512225
+RS2N (x2n sgn) resistor r=50674.3049658
+RS2P (x2p sgp) resistor r=50674.3049658
+RS3N (x3n sgn) resistor r=40647.2383555
+RS3P (x3p sgp) resistor r=40647.2383555
+RFSP (ysp sgn) resistor r=100000
+RFSN (ysn sgp) resistor r=100000
+XOTAS (0 irefs vdda sgn sgp cm ysn ysp vdda 0) otas_ct
+// quantizer: q_k = [y > T_k], T_k = (2k-8) Vunit; level shift a = ysp - T/2, b = ysn + T/2
+RQA1 (ysp qa1) resistor r=150000
+RQB1 (ysn qb1) resistor r=150000
+IQA1 (vdda qa1) isource dc=2.28571429e-06 type=dc
+IQB1 (qb1 0) isource dc=2.28571429e-06 type=dc
+XQC1 (qa1 qb1 qclk q1 qbar1 vdda 0) ctq_cmpq
+RQA2 (ysp qa2) resistor r=150000
+RQB2 (ysn qb2) resistor r=150000
+IQA2 (vdda qa2) isource dc=1.52380952e-06 type=dc
+IQB2 (qb2 0) isource dc=1.52380952e-06 type=dc
+XQC2 (qa2 qb2 qclk q2 qbar2 vdda 0) ctq_cmpq
+RQA3 (ysp qa3) resistor r=150000
+RQB3 (ysn qb3) resistor r=150000
+IQA3 (vdda qa3) isource dc=7.61904762e-07 type=dc
+IQB3 (qb3 0) isource dc=7.61904762e-07 type=dc
+XQC3 (qa3 qb3 qclk q3 qbar3 vdda 0) ctq_cmpq
+RQA4 (ysp qa4) resistor r=150000
+RQB4 (ysn qb4) resistor r=150000
+XQC4 (qa4 qb4 qclk q4 qbar4 vdda 0) ctq_cmpq
+RQA5 (ysp qa5) resistor r=150000
+RQB5 (ysn qb5) resistor r=150000
+IQA5 (qa5 0) isource dc=7.61904762e-07 type=dc
+IQB5 (vdda qb5) isource dc=7.61904762e-07 type=dc
+XQC5 (qa5 qb5 qclk q5 qbar5 vdda 0) ctq_cmpq
+RQA6 (ysp qa6) resistor r=150000
+RQB6 (ysn qb6) resistor r=150000
+IQA6 (qa6 0) isource dc=1.52380952e-06 type=dc
+IQB6 (vdda qb6) isource dc=1.52380952e-06 type=dc
+XQC6 (qa6 qb6 qclk q6 qbar6 vdda 0) ctq_cmpq
+RQA7 (ysp qa7) resistor r=150000
+RQB7 (ysn qb7) resistor r=150000
+IQA7 (qa7 0) isource dc=2.28571429e-06 type=dc
+IQB7 (vdda qb7) isource dc=2.28571429e-06 type=dc
+XQC7 (qa7 qb7 qclk q7 qbar7 vdda 0) ctq_cmpq
+// thermometer -> binary (DT quant3 encoder)
+XE1 (q2 n2 vdda 0) inv
+XE2 (q4 n4 vdda 0) inv
+XE3 (q6 n6 vdda 0) inv
+XE4 (q7 n7 vdda 0) inv
+XE5 (q2 n4 x1 vdda 0) nand2
+XE6 (n6 x1 b1 vdda 0) nand2
+XE7 (q5 n6 y1 vdda 0) nand2
+XE8 (q3 n4 y2 vdda 0) nand2
+XE9 (q1 n2 y3 vdda 0) nand2
+XE10 (n7 y1 y2 y3 b0 vdda 0) nand4
+XE11 (q4 b2 vdda 0) buf
+// DWA (DT dwa7) and retiming, clocked at n*Ts + 0.1*Ts
+XDWA (vdda 0 dclk dclkb rstq b2 b1 b0 q1 q2 q3 q4 q5 q6 q7 d1 db1 d2 db2 d3 db3 d4 db4 d5 db5 d6 db6 d7 db7) dwa7
+XRT1 (d1 dclk dclkb rstq r1 rb1 vdda 0) dff0
+XDRP1 (rb1 u1p vp vn vdda 0) ctq_dacdrv
+XDRN1 (r1 u1n vp vn vdda 0) ctq_dacdrv
+RU1P (u1p fbp) resistor r=35700
+RU1N (u1n fbn) resistor r=35700
+REL1P (u1p sgn) resistor r=10254714.763
+REL1N (u1n sgp) resistor r=10254714.763
+XRT2 (d2 dclk dclkb rstq r2 rb2 vdda 0) dff0
+XDRP2 (rb2 u2p vp vn vdda 0) ctq_dacdrv
+XDRN2 (r2 u2n vp vn vdda 0) ctq_dacdrv
+RU2P (u2p fbp) resistor r=35700
+RU2N (u2n fbn) resistor r=35700
+REL2P (u2p sgn) resistor r=10254714.763
+REL2N (u2n sgp) resistor r=10254714.763
+XRT3 (d3 dclk dclkb rstq r3 rb3 vdda 0) dff0
+XDRP3 (rb3 u3p vp vn vdda 0) ctq_dacdrv
+XDRN3 (r3 u3n vp vn vdda 0) ctq_dacdrv
+RU3P (u3p fbp) resistor r=35700
+RU3N (u3n fbn) resistor r=35700
+REL3P (u3p sgn) resistor r=10254714.763
+REL3N (u3n sgp) resistor r=10254714.763
+XRT4 (d4 dclk dclkb rstq r4 rb4 vdda 0) dff0
+XDRP4 (rb4 u4p vp vn vdda 0) ctq_dacdrv
+XDRN4 (r4 u4n vp vn vdda 0) ctq_dacdrv
+RU4P (u4p fbp) resistor r=35700
+RU4N (u4n fbn) resistor r=35700
+REL4P (u4p sgn) resistor r=10254714.763
+REL4N (u4n sgp) resistor r=10254714.763
+XRT5 (d5 dclk dclkb rstq r5 rb5 vdda 0) dff0
+XDRP5 (rb5 u5p vp vn vdda 0) ctq_dacdrv
+XDRN5 (r5 u5n vp vn vdda 0) ctq_dacdrv
+RU5P (u5p fbp) resistor r=35700
+RU5N (u5n fbn) resistor r=35700
+REL5P (u5p sgn) resistor r=10254714.763
+REL5N (u5n sgp) resistor r=10254714.763
+XRT6 (d6 dclk dclkb rstq r6 rb6 vdda 0) dff0
+XDRP6 (rb6 u6p vp vn vdda 0) ctq_dacdrv
+XDRN6 (r6 u6n vp vn vdda 0) ctq_dacdrv
+RU6P (u6p fbp) resistor r=35700
+RU6N (u6n fbn) resistor r=35700
+REL6P (u6p sgn) resistor r=10254714.763
+REL6N (u6n sgp) resistor r=10254714.763
+XRT7 (d7 dclk dclkb rstq r7 rb7 vdda 0) dff0
+XDRP7 (rb7 u7p vp vn vdda 0) ctq_dacdrv
+XDRN7 (r7 u7n vp vn vdda 0) ctq_dacdrv
+RU7P (u7p fbp) resistor r=35700
+RU7N (u7n fbn) resistor r=35700
+REL7P (u7p sgn) resistor r=10254714.763
+REL7N (u7n sgp) resistor r=10254714.763
+// code for the SNDR runner: (4 b2 + 2 b1 + b0)
+ECD2 (code cd1 b2 0) vcvs gain=2.22222222222
+ECD1 (cd1 cd0 b1 0) vcvs gain=1.11111111111
+ECD0 (cd0 0 b0 0) vcvs gain=0.555555555556
+VCM (cm 0) vsource dc=0.9 type=dc
+VDDA (vdda 0) vsource dc=1.8 type=dc
+IREF1 (vdda iref1) isource dc=1.75e-05 type=dc
+IREF2 (vdda iref2) isource dc=1.75e-05 type=dc
+IREF3 (vdda iref3) isource dc=1.75e-05 type=dc
+IREFs (vdda irefs) isource dc=1.75e-05 type=dc

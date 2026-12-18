@@ -1,0 +1,19 @@
+{
+  "replay_peak_error_V": [
+    2.7354507547983076E-13,
+    2.891444028652046E-12,
+    4.6896930783191237E-11
+  ],
+  "MATLAB_powerAverage_SNDR_dB": 115.83301126045738,
+  "Simulink_powerAverage_SNDR_dB": 115.86070735194261,
+  "powerAverage_difference_dB": 0.027696091485225338,
+  "phases": [
+    0.173,
+    0.7,
+    1.1,
+    1.7,
+    2.3,
+    2.9
+  ],
+  "scope": "Ideal loop numerical comparison, not transistor accuracy"
+}

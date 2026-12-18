@@ -1,0 +1,8 @@
+PASS: ideal bypass, DC gain, CT-noise covariance, DAC levels/normalization.
+gm range=Inf V, SNDR=113.958 dB
+gm range=0.2 V, SNDR=114.055 dB
+gm range=0.1 V, SNDR=114.233 dB
+gm range=0.05 V, SNDR=112.680 dB
+gm range=0.02 V, SNDR=101.962 dB
+gm range=0.01 V, SNDR=89.833 dB
+gm solver difference 3.14e-10 V

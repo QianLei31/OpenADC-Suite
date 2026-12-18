@@ -1,0 +1,7 @@
+PASS: ideal bypass, DC gain, CT-noise covariance, DAC levels/normalization.
+      MATLAB_SNDR_dB: 112.9244
+    Simulink_SNDR_dB: 112.9244
+            delta_dB: 0
+           elapsed_s: 6.3784
+          parameters: [1x1 struct]
+

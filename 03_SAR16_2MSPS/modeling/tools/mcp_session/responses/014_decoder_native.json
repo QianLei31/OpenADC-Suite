@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "警告: The model name 'sar16_time_domain' is shadowing another name in the MATLAB workspace or path. Type \"which -all sar16_time_domain\" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.\nBuilt E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\models\\sar16_time_domain.slx\n正在运行 test_sar16\n.......\n已完成 test_sar16\n__________\n\ndemo_target: 1024 codes, 20.94 s runtime; weighted SNDR 93.394 dB, SFDR 102.559 dBc; interval SNDR 93.365 dB\nmatlab_parity_final: 1.00 s, weighted SNDR 93.394 dB, SFDR 102.559 dBc, interval 93.365 dB\n                              unit_tests_passed: 7\n                              unit_tests_failed: 0\n          Simulink_MATLAB_max_record_difference: 0\n                           trace_shows_tracking: 1\n                      Simulink_calibration_done: 1\n                        Simulink_period_error_s: 1.2347e-18\n               dt_1_to_half_sample_difference_V: 1.5351e-08\n         dt_half_to_quarter_sample_difference_V: 9.2153e-10\n                dt_1_to_half_SNDR_difference_dB: 4.7217e-04\n          dt_half_to_quarter_SNDR_difference_dB: 0\n            dt_half_to_quarter_code_differences: 0\n         clipped_decoder_native_Simulink_parity: 1\n          loaded_model_parameter_self_contained: 1\n    clipped_decoder_bounded_error_tradeoff_test: 1\n\n    {'E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\models\\sar16_time_domain.slx'}\n\n"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "SAR16 ready. P=sar16_config('target'); R=run_sar16(P,'demo');\n正在运行 test_sar16\n.......\n已完成 test_sar16\n__________\n\n正在运行 test_sar16_v2\n.....\n已完成 test_sar16_v2\n__________\n\n      file: 'E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\matlab\\static_sar16_v2.m'\n    issues: [1x1 struct]\n\n      file: 'E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\matlab\\verify_sar16_static_refine_v2.m'\n    issues: [1x1 struct]\n\nAnalyzed 50 MATLAB files, 2 findings.\n"
+    }
+  ]
+}

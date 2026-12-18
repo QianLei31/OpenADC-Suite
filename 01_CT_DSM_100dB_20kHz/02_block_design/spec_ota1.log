@@ -1,0 +1,8 @@
+C1 = 57.44 pF/side, load R2||Rsum1 = 15.6 kOhm/side (R2 20k, Rsum1 71.9k)
+C1 current per side: rms 7.1 uA, 99.9% 18.3 uA, max 21.1 uA
+x1 per side: rms 18.7 mV, max 80.4 mV -> load current max 5.1 uA
+OTA1 output current per side (C1 + load) worst case 26.3 uA
+DAC current step per side: rms 11.6 uA, max 16.8 uA
+  GBW 10 MHz: virtual-ground excursion ~ di/(2*pi*GBW*C1) = rms 3.21 mV, max 4.66 mV
+  GBW 20 MHz: virtual-ground excursion ~ di/(2*pi*GBW*C1) = rms 1.60 mV, max 2.33 mV
+  GBW 40 MHz: virtual-ground excursion ~ di/(2*pi*GBW*C1) = rms 0.80 mV, max 1.16 mV

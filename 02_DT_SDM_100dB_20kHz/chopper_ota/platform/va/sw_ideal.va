@@ -1,0 +1,24 @@
+// Smooth ideal switch for the all-ideal SDM platform.
+// On when V(en) > vth. Conductance ramps smoothly (tr) between gon and goff,
+// avoiding the instantaneous relay transitions that collapsed the timestep
+// in the ideal_ablation_20260923T102514Z batch (SPECTRE-16927).
+// The enable is resolved by cross events so transition() only ever sees a
+// piecewise-constant expression (no VACOMP-1116, no glitch propagation).
+`include "constants.vams"
+`include "disciplines.vams"
+module sw_ideal(a, b, en);
+inout a, b;
+input en;
+electrical a, b, en;
+parameter real ron = 1.0;
+parameter real roff = 1e8;
+parameter real vth = 0.9;
+parameter real tr = 1n from (0:inf];
+integer st;
+analog begin
+  @(initial_step) st = (V(en) > vth) ? 1 : 0;
+  @(cross(V(en) - vth, +1)) st = 1;
+  @(cross(V(en) - vth, -1)) st = 0;
+  I(a,b) <+ transition( st ? 1.0/ron : 1.0/roff, 0, tr, tr ) * V(a,b);
+end
+endmodule

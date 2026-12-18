@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "错误使用 build_sar16_model\n参数 'BackgroundColor' 的 SubSystem block 'Integer reconstruction' 中的设置无效"
+    }
+  ]
+}

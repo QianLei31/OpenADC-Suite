@@ -1,0 +1,65 @@
+{
+  "subcircuit": "ota_stage1",
+  "ports": [
+    "vss",
+    "iref",
+    "vdd",
+    "vinn",
+    "vinp",
+    "vocm",
+    "voutn",
+    "voutp"
+  ],
+  "IREF_uA": 10,
+  "VDD_V": 1.8,
+  "VCM_V": 0.9,
+  "fs_Hz": 5120000.0,
+  "BW_Hz": 20000.0,
+  "bits": 3,
+  "Cs_pF_per_side": 20,
+  "Ci_pF_per_side": 40,
+  "external_Cp_pF_per_side": 4,
+  "internal_linearization_MIM_pF_per_side": 56,
+  "external_output_CL_pF_per_side": 2,
+  "CIFF_ABCD": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.5,
+      -0.5
+    ],
+    [
+      1.9181098144002393,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.5019697068237571,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.660860998924032,
+      0.773365451897997,
+      0.33583780779711936,
+      1.0,
+      0.0
+    ]
+  ],
+  "timing_ns": {
+    "phi1_width": 85,
+    "phi2_start": 95,
+    "phi2_width": 85,
+    "quantizer_start": 88,
+    "quantizer_width": 3,
+    "code_observation": 93
+  },
+  "dut_sha256": "e69111f1ce0748b911eb328ab275c35bc98e51a5e687bf3d29480d0268b76ddd",
+  "simulation_scope": "real SKY130 first OTA and MIM; ideal SC switches, later integrators, quantizer and DAC; deterministic transient",
+  "full_SDM_noise_signoff": false
+}

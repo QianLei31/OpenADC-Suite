@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code_issues\":[{\"description\":\"此关键字可能未与其在第 5 行上的匹配 END 对齐。\",\"end_column\":2,\"fixable\":false,\"line\":3,\"severity\":\"warning\",\"start_column\":1}]}"
+    }
+  ],
+  "structuredContent": {
+    "code_issues": [
+      {
+        "description": "此关键字可能未与其在第 5 行上的匹配 END 对齐。",
+        "end_column": 2,
+        "fixable": false,
+        "line": 3,
+        "severity": "warning",
+        "start_column": 1
+      }
+    ]
+  }
+}

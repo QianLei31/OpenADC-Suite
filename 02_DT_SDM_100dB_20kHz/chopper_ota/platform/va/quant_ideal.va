@@ -1,0 +1,68 @@
+// Ideal 3-bit quantizer for the all-ideal SDM platform.
+// Decision at the pq rising edge; thresholds (2k-8)*lsb/G on V(sp,sn) with
+// lsb = V(vp,vn)/7, exactly the transistor reference-ladder thresholds.
+// Drives thermometer outputs q1..q7, binary code b2..b0, and d1..d7
+// (DWA bypass: d = q; with identical unit capacitors any rotation is
+// transparent, so the all-ideal platform needs no pointer arithmetic).
+// Each decision is logged: time, code (0..7), V(sp,sn), lsb.
+`include "constants.vams"
+`include "disciplines.vams"
+module quant_ideal(pq, sp, sn, vp, vn,
+                   q1, q2, q3, q4, q5, q6, q7,
+                   b2, b1, b0,
+                   d1, d2, d3, d4, d5, d6, d7);
+input pq, sp, sn, vp, vn;
+output q1, q2, q3, q4, q5, q6, q7, b2, b1, b0;
+output d1, d2, d3, d4, d5, d6, d7;
+electrical pq, sp, sn, vp, vn;
+electrical q1, q2, q3, q4, q5, q6, q7, b2, b1, b0;
+electrical d1, d2, d3, d4, d5, d6, d7;
+parameter real G = 4.770064258619148;
+parameter real vth = 0.9;
+parameter real vdd = 1.8;
+parameter real td = 1n from [0:inf];
+parameter real tr = 100p from [0:inf];
+parameter string logfile = "quant_codes.txt";
+integer fh, code;
+integer qq[1:7];
+integer k;
+real y, lsb;
+analog begin
+  @(initial_step) begin
+    fh = $fopen(logfile, "w");
+    for (k = 1; k <= 7; k = k + 1) qq[k] = 0;
+    code = 0;
+  end
+  @(cross(V(pq) - vth, +1, 1e-13)) begin
+    lsb = V(vp, vn) / 7.0;
+    y = V(sp, sn);
+    qq[1] = (y >= -6.0 * lsb / G);
+    qq[2] = (y >= -4.0 * lsb / G);
+    qq[3] = (y >= -2.0 * lsb / G);
+    qq[4] = (y >= 0.0);
+    qq[5] = (y >= 2.0 * lsb / G);
+    qq[6] = (y >= 4.0 * lsb / G);
+    qq[7] = (y >= 6.0 * lsb / G);
+    code = qq[1] + qq[2] + qq[3] + qq[4] + qq[5] + qq[6] + qq[7];
+    $fstrobe(fh, "%.15e %d %.17e %.17e", $abstime, code, y, lsb);
+  end
+  V(q1) <+ transition(vdd*qq[1], td, tr, tr);
+  V(q2) <+ transition(vdd*qq[2], td, tr, tr);
+  V(q3) <+ transition(vdd*qq[3], td, tr, tr);
+  V(q4) <+ transition(vdd*qq[4], td, tr, tr);
+  V(q5) <+ transition(vdd*qq[5], td, tr, tr);
+  V(q6) <+ transition(vdd*qq[6], td, tr, tr);
+  V(q7) <+ transition(vdd*qq[7], td, tr, tr);
+  V(b2) <+ transition((code >= 4) ? vdd : 0.0, td, tr, tr);
+  V(b1) <+ transition(((code == 2) || (code == 3) || (code >= 6)) ? vdd : 0.0, td, tr, tr);
+  V(b0) <+ transition((code % 2) ? vdd : 0.0, td, tr, tr);
+  V(d1) <+ transition(vdd*qq[1], td, tr, tr);
+  V(d2) <+ transition(vdd*qq[2], td, tr, tr);
+  V(d3) <+ transition(vdd*qq[3], td, tr, tr);
+  V(d4) <+ transition(vdd*qq[4], td, tr, tr);
+  V(d5) <+ transition(vdd*qq[5], td, tr, tr);
+  V(d6) <+ transition(vdd*qq[6], td, tr, tr);
+  V(d7) <+ transition(vdd*qq[7], td, tr, tr);
+  @(final_step) $fclose(fh);
+end
+endmodule

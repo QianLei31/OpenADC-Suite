@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code_issues\":[{\"description\":\"此关键字可能未与其在第 78 行上的匹配 END 对齐。\",\"end_column\":14,\"fixable\":false,\"line\":75,\"severity\":\"warning\",\"start_column\":13}]}"
+    }
+  ],
+  "structuredContent": {
+    "code_issues": [
+      {
+        "description": "此关键字可能未与其在第 78 行上的匹配 END 对齐。",
+        "end_column": 14,
+        "fixable": false,
+        "line": 75,
+        "severity": "warning",
+        "start_column": 13
+      }
+    ]
+  }
+}

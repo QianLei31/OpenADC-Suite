@@ -1,0 +1,13 @@
+{
+  "nominal_SNDR_dB": 114.91621747507823,
+  "NTF_slope_dB_per_dec": 59.999995010965719,
+  "state_peak_V": [
+    0.1390179980830008,
+    0.074387098530662166,
+    0.29363537002651252
+  ],
+  "input_peak_V": 0.63546258777942521,
+  "Hinf": 1.5,
+  "noise_enabled": false,
+  "scope": "Ideal CT loop only; no OTA noise/nonlinearity, DAC mismatch or clock jitter."
+}

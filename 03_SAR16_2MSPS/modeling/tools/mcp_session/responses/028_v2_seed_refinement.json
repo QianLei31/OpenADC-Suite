@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "SAR16 ready. P=sar16_config('target'); R=run_sar16(P,'demo');\n                        grid_LSB: 0.0156\n                         regions: 256\n                         samples: 71672\n              nonmonotonic_steps: 0\n                max_backward_LSB: 0\n         coarse_unobserved_codes: [542 1253 64282 64993]\n    codes_recovered_at_fine_grid: [1253 64282]\n      remaining_unobserved_codes: [542 64993]\n                       elapsed_s: 35.5592\n\n                        grid_LSB: 0.0156\n                         regions: 200\n                         samples: 55248\n              nonmonotonic_steps: 0\n                max_backward_LSB: 0\n         coarse_unobserved_codes: [3800 3849 61686 61735]\n    codes_recovered_at_fine_grid: [3800 61735]\n      remaining_unobserved_codes: [3849 61686]\n                       elapsed_s: 27.7349\n\n  包含以下字段的 2x1 struct 数组:\n\n    chip_seed\n    SNDR_dB\n    maximum_SEM_LSB\n    static_backsteps\n    weighted_backsteps\n    unobserved_codes_at_grid\n    fine_regions\n    fine_samples\n    fine_backsteps\n    remaining_unobserved_after_refinement\n\n"
+    }
+  ]
+}

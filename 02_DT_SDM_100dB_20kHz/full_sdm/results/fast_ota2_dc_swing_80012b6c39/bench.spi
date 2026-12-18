@@ -1,0 +1,27 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/fast_ota2_dc_swing_80012b6c39/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+
+IREF vdd ref 3u
+VDIFF vd 0 0
+EP ip vcm vd 0 .5
+EN im vcm vd 0 -.5
+XA 0 ref vdd im ip vcm on op ota2
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+dc VDIFF -5m 5m 10u
+let vo=v(op)-v(on)
+let cm=(v(op)+v(on))/2
+wrdata swing.dat vo cm
+quit
+.endc
+.end

@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code_issues\":[{\"description\":\"赋给变量的值可能未使用。\",\"end_column\":25,\"fixable\":false,\"line\":41,\"severity\":\"warning\",\"start_column\":23}]}"
+    }
+  ],
+  "structuredContent": {
+    "code_issues": [
+      {
+        "description": "赋给变量的值可能未使用。",
+        "end_column": 25,
+        "fixable": false,
+        "line": 41,
+        "severity": "warning",
+        "start_column": 23
+      }
+    ]
+  }
+}

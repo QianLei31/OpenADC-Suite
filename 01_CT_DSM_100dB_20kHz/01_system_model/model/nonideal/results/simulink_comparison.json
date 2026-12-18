@@ -1,0 +1,52 @@
+{
+  "MATLAB_SNDR_dB": 112.92441746121239,
+  "Simulink_SNDR_dB": 112.92441746121239,
+  "delta_dB": 0,
+  "elapsed_s": 6.3784428,
+  "parameters": {
+    "A0_dB": [
+      70,
+      60,
+      60
+    ],
+    "GBW_Hz": [
+      2.0E+7,
+      1.0E+7,
+      5.0E+6
+    ],
+    "CpOverCi": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "RCscale": [
+      1,
+      1,
+      1
+    ],
+    "delayError_Ts": 0,
+    "eldGainError": 0,
+    "dacMismatch": 0,
+    "DWA": false,
+    "jitter_ps": 0,
+    "edgeSkew_ps": 0,
+    "inputNoise_nVrtHz": 0,
+    "comparatorOffset_V": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "comparatorNoise_Vrms": 0,
+    "gmLinearRange_V": [
+      null,
+      null,
+      null
+    ],
+    "phaseSteps": 64,
+    "seed": 521521
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "代码生成成功。\n\nmatlab_parity: 1.44 s, weighted SNDR 93.394 dB, SFDR 102.559 dBc, interval 93.365 dB\n     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0\n\nSIMULINK_MATLAB_BIT_EXACT_PARITY_PASS\n"
+    }
+  ]
+}

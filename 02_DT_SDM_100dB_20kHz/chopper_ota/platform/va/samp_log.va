@@ -1,0 +1,18 @@
+// Logs V(x) a fixed delay after each falling edge of clk (hold interval).
+`include "constants.vams"
+`include "disciplines.vams"
+module samp_log(clk, x);
+input clk, x;
+electrical clk, x;
+parameter real vth = 0.9;
+parameter real td = 50n;
+parameter string logfile = "samples.txt";
+integer fh;
+real tnext;
+analog begin
+  @(initial_step) begin fh = $fopen(logfile, "w"); tnext = 1e9; end
+  @(cross(V(clk) - vth, -1)) tnext = $abstime + td;
+  @(timer(tnext)) $fstrobe(fh, "%.15e %.17e", $abstime, V(x));
+  @(final_step) $fclose(fh);
+end
+endmodule

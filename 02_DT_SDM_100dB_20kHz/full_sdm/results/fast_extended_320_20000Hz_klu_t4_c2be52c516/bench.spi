@@ -1,0 +1,84 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/fast_extended_320_20000Hz_klu_t4_c2be52c516/dut_snapshot.spi"
+.options klu reltol=0.0001 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+
+VINP vip 0 SIN(0.9 0.2 20000)
+VINN vin 0 SIN(0.9 -0.2 20000)
+IREF1 vdd iref1 35u
+IREF2 vdd iref2 3u
+IREF3 vdd iref3 1.5u
+VCLK clk 0 PULSE(0 1.8 2n 500p 500p 9.715625e-08 1.953125e-07)
+VRST rst 0 PWL(0 1.8 1e-06 1.8 1.001e-06 0)
+XDUT vdd 0 vcm vp vn vip vin iref1 iref2 iref3 clk rst b2 b1 b0 q1 q2 q3 q4 q5 q6 q7 x1p x1n x2p x2n x3p x3n sdm3
+.save v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(q1) v(q2) v(q3) v(q4) v(q5) v(q6) v(q7) v(b2) v(b1) v(b0) v(xdut.p1) v(xdut.ps) v(xdut.pq) v(xdut.p2) v(xdut.sum_p) v(xdut.sum_n) v(vdd) i(VDD) v(vp) i(VP) v(vn) i(VN) v(clk) v(rst)
+.control
+set num_threads=4
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+stop when time = 7.25e-06
+stop when time = 1.35e-05
+stop when time = 1.975e-05
+stop when time = 2.6e-05
+stop when time = 3.225e-05
+stop when time = 3.85e-05
+stop when time = 4.475e-05
+stop when time = 5.1e-05
+stop when time = 5.725e-05
+tran 500p 6.35e-05 0 4n
+echo CHECKPOINT_CLOCKS 32
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 64
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 96
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 128
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 160
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 192
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 224
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 256
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+echo CHECKPOINT_CLOCKS 288
+wrdata checkpoint.dat v(x1p) v(x1n) v(x2p) v(x2n) v(x3p) v(x3n) v(b2) v(b1) v(b0) v(xdut.p2)
+rusage
+resume
+let s1=v(x1p)-v(x1n)
+let s2=v(x2p)-v(x2n)
+let s3=v(x3p)-v(x3n)
+let cm1=(v(x1p)+v(x1n))/2
+let cm2=(v(x2p)+v(x2n))/2
+let cm3=(v(x3p)+v(x3n))/2
+let sumdiff=v(xdut.sum_p)-v(xdut.sum_n)
+let pwr=-v(vdd)*i(VDD)
+let pref=-v(vp)*i(VP)-v(vn)*i(VN)
+wrdata full.dat s1 s2 s3 cm1 cm2 cm3 v(q1) v(q2) v(q3) v(q4) v(q5) v(q6) v(q7) v(b2) v(b1) v(b0) v(xdut.p1) v(xdut.ps) v(xdut.pq) v(xdut.p2) sumdiff pwr pref
+rusage all
+quit
+.endc
+.end

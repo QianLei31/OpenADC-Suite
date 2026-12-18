@@ -1,0 +1,63 @@
+// ---- CT loop core (see build_ct_hybrid.py docstring)
+subckt ota_model (cm im ip on op)
+EN (on cm im ip) vcvs gain=5e7
+EP (op cm ip im) vcvs gain=5e7
+ends ota_model
+subckt dac3_nrz (cm code dn dp fn fp)
+RU0P (d0p fp) resistor r=47600
+RU0N (d0n fn) resistor r=47600
+RU1P (d1p fp) resistor r=47600
+RU1N (d1n fn) resistor r=47600
+RU2P (d2p fp) resistor r=47600
+RU2N (d2n fn) resistor r=47600
+RU3P (d3p fp) resistor r=47600
+RU3N (d3n fn) resistor r=47600
+RU4P (d4p fp) resistor r=47600
+RU4N (d4n fn) resistor r=47600
+RU5P (d5p fp) resistor r=47600
+RU5N (d5n fn) resistor r=47600
+RU6P (d6p fp) resistor r=47600
+RU6N (d6n fn) resistor r=47600
+DRIVER (code cm dp dn d0p d0n d1p d1n d2p d2n d3p d3n d4p d4n d5p d5n d6p d6n) dac_driver_va
+ends dac3_nrz
+// int1: transistor OTA1 (vinn=fbp, vinp=fbn, voutn=on, voutp=op)
+RIN1 (im fbp) resistor r=6800
+RIP1 (ip fbn) resistor r=6800
+CF1N (x1p fbp) capacitor c=5.74448529412e-11
+CF1P (x1n fbn) capacitor c=5.74448529412e-11
+RDC1N (x1p fbp) resistor r=1e9
+RDC1P (x1n fbn) resistor r=1e9
+XOTA1 (0 iref1 vdda fbp fbn cm x1n x1p chp chpb) ota1_ct
+DAC (cm code dn dp fbn fbp) dac3_nrz
+// int2 / int3: ideal OTAs
+RIN2 (x1n a2n) resistor r=20000
+RIP2 (x1p a2p) resistor r=20000
+CF2N (x2p a2n) capacitor c=3.87673519194e-11
+CF2P (x2n a2p) capacitor c=3.87673519194e-11
+RDC2N (x2p a2n) resistor r=1e9
+RDC2P (x2n a2p) resistor r=1e9
+OA2 (cm a2n a2p x2n x2p) ota_model
+RIN3 (x2n a3n) resistor r=400000
+RIP3 (x2p a3p) resistor r=400000
+CF3N (x3p a3n) capacitor c=3.44002689603e-12
+CF3P (x3n a3p) capacitor c=3.44002689603e-12
+RDC3N (x3p a3n) resistor r=1e9
+RDC3P (x3n a3p) resistor r=1e9
+OA3 (cm a3n a3p x3n x3p) ota_model
+// active summation (ideal): input resistors load x1..x3 into a 0.9 V virtual ground
+RS1P (x1p vgsum) resistor r=71945.8512225
+RS1N (x1n vgsum) resistor r=71945.8512225
+RS2P (x2p vgsum) resistor r=50674.3049658
+RS2N (x2n vgsum) resistor r=50674.3049658
+RS3P (x3p vgsum) resistor r=40647.2383555
+RS3N (x3n vgsum) resistor r=40647.2383555
+VGSUM (vgsum 0) vsource dc=0.9 type=dc
+ES1 (sp s1 x1p x1n) vcvs gain=1.38993421164493
+ES2 (s1 s2 x2p x2n) vcvs gain=1.97338671082894
+ES3 (s2 s3 x3p x3n) vcvs gain=2.46019173862249
+ES4 (s3 0 dn dp) vcvs gain=0.068261284314564
+Q (sp 0 code) quantizer_va gain=1
+// sources
+VCM (cm 0) vsource dc=0.9 type=dc
+VDDA (vdda 0) vsource dc=1.8 type=dc
+IREF1 (vdda iref1) isource dc=1.75e-05 type=dc

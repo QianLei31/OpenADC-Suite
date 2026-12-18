@@ -1,0 +1,33 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "names": [
+    "test_sar16/testTimingAndIntegerOutput",
+    "test_sar16/testLinearTrackingAnalytic",
+    "test_sar16/testNonlinearTrackingRefinement",
+    "test_sar16/testPoleAgainstIndependentOde",
+    "test_sar16/testChargeIndependentIndividualCapacitors",
+    "test_sar16/testCalibrationSignAndFixedPoint",
+    "test_sar16/testRedundantErrorAndFlaggedInterval",
+    "test_sar16_v2/testExhaustiveDigitalSafety",
+    "test_sar16_v2/testBothPolaritiesAllRedundantStages",
+    "test_sar16_v2/testNoWaveformHistory",
+    "test_sar16_v2/testABBAPolarityAndDriftCancellation",
+    "test_sar16_v2/testUncertainCalibrationRejected"
+  ],
+  "duration_s": [
+    0.47703179999999995,
+    0.016635700000000003,
+    0.025595600000000003,
+    0.0760424,
+    0.039526700000000005,
+    0.0427608,
+    0.022095999999999998,
+    0.44165730000000003,
+    0.2368585,
+    0.013340699999999999,
+    0.0284772,
+    0.0062819999999999994
+  ]
+}

@@ -1,0 +1,33 @@
+# Simulation waveforms & large binary caches
+*.psf/
+*.raw
+*.dat
+*.tr0
+*.fsdb
+*.vcd
+*.shm/
+*.mat
+*.slxc
+*.mexw64
+*.mexa64
+slprj/
+build/
+codegen/
+work/
+xcelium.d/
+INCA_libs/
+
+# Foundry PDK libraries (never commit proprietary PDKs)
+*.lib
+*.mdl
+*.oa
+*.cdb
+
+# Python / OS / Editor caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

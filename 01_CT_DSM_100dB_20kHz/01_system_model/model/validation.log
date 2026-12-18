@@ -1,0 +1,36 @@
+Ideal MATLAB SNDR 114.916 dB; NTF slope 60.000 dB/dec
+    fin_Hz    phase_rad    SNDR_dB    OverloadsAll    OverloadsAfterWarmup    x1peak_V    x2peak_V    x3peak_V
+    ______    _________    _______    ____________    ____________________    ________    ________    ________
+
+    2031.2      0.173      114.72          0                   0              0.13661     0.069676    0.29325 
+    2031.2        1.1      117.01          0                   0              0.35562      0.25964    0.29376 
+    2031.2        2.3      116.14          0                   0              0.26138      0.21881    0.29254 
+    4531.2      0.173      114.92          0                   0              0.13902     0.074387    0.29364 
+    4531.2        1.1      115.33          0                   0              0.35649      0.26191    0.29255 
+    4531.2        2.3      116.15          0                   0              0.26008      0.21537    0.29345 
+     18594      0.173      119.38          0                   0              0.14614      0.10166    0.29485 
+     18594        1.1      113.62          0                   0              0.36128       0.2777    0.29351 
+     18594        2.3      114.46          0                   0              0.25262      0.21379    0.29425 
+
+Fixed-code replay state errors (V): [2.7354508e-13 2.891444e-12 4.6896931e-11]
+phase 0.173: MATLAB 114.916 dB, Simulink 114.916 dB
+phase 0.700: MATLAB 116.216 dB, Simulink 116.472 dB
+phase 1.100: MATLAB 115.330 dB, Simulink 115.322 dB
+phase 1.700: MATLAB 116.032 dB, Simulink 116.032 dB
+phase 2.300: MATLAB 116.152 dB, Simulink 116.190 dB
+phase 2.900: MATLAB 116.579 dB, Simulink 116.475 dB
+              replay_peak_error_V: [2.7355e-13 2.8914e-12 4.6897e-11]
+      MATLAB_powerAverage_SNDR_dB: 115.8330
+    Simulink_powerAverage_SNDR_dB: 115.8607
+       powerAverage_difference_dB: 0.0277
+                           phases: [0.1730 0.7000 1.1000 1.7000 2.3000 2.9000]
+                            scope: 'Ideal loop numerical comparison, not transistor accuracy'
+
+                   SNDR_dB: 114.9163
+            MATLAB_SNDR_dB: 114.9162
+                  delta_dB: 4.5476e-05
+    first_different_sample: 25535
+       code_equal_fraction: 0.9936
+                 elapsed_s: 1.3533
+                   samples: 36864
+

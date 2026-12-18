@@ -1,0 +1,134 @@
+* Repaired low-power input stage, doublet W ratio=4.45, input gate area scale=2.
+* REFERENCE_CURRENT_UA=10; Cs=20p, Ci=40p, a1=0.5.
+* Final candidate: enlarged input/load devices, increased signal current.
+* Estimated rectangular diffusion: AD=AS=0.29*W; PD=PS=2*W+0.58*NF (um units).
+* This is pre-layout estimation, not extracted geometry.
+* SDM first-integrator OTA candidate, SKY130 continuous model.
+* Adapted from local Analog Design Bench telescopic-cascode reference.
+* See provenance.json; original benchmark content is CC BY-NC 4.0.
+* Geometry numbers in um; no models or external stimuli in DUT.
+* Sky130 fully differential NMOS-input telescopic-cascode OTA
+* 10 uA into iref; Cs=20p/side, Ci=40p/side, extra external Cp=4p/side.
+.subckt ota_stage1 vss iref vdd vinn vinp vocm voutn voutp
+
+* --- NMOS bias mirror reference (iref is the NMOS gate rail) ---
+XREF iref iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=48 nf=4 ad=13.92 as=13.92 pd=98.32 ps=98.32
+
+* --- Telescopic signal path ---
+XNCP_A voutn vcn a1 vss sky130_fd_pr__nfet_01v8 l=0.7 w=218.4 nf=12 ad=63.336 as=63.336 pd=443.76 ps=443.76
+XNCP_B voutn vcn a1 vss sky130_fd_pr__nfet_01v8 l=0.7 w=218.4 nf=12 ad=63.336 as=63.336 pd=443.76 ps=443.76
+XNCN_A voutp vcn a2 vss sky130_fd_pr__nfet_01v8 l=0.7 w=218.4 nf=12 ad=63.336 as=63.336 pd=443.76 ps=443.76
+XNCN_B voutp vcn a2 vss sky130_fd_pr__nfet_01v8 l=0.7 w=218.4 nf=12 ad=63.336 as=63.336 pd=443.76 ps=443.76
+XPCN_A voutn vbpc pn pn sky130_fd_pr__pfet_01v8 l=0.35 w=424.32 nf=24 ad=123.0528 as=123.0528 pd=862.56 ps=862.56
+XPCN_B voutn vbpc pn pn sky130_fd_pr__pfet_01v8 l=0.35 w=424.32 nf=24 ad=123.0528 as=123.0528 pd=862.56 ps=862.56
+XPCP_A voutp vbpc pp pp sky130_fd_pr__pfet_01v8 l=0.35 w=424.32 nf=24 ad=123.0528 as=123.0528 pd=862.56 ps=862.56
+XPCP_B voutp vbpc pp pp sky130_fd_pr__pfet_01v8 l=0.35 w=424.32 nf=24 ad=123.0528 as=123.0528 pd=862.56 ps=862.56
+XPTN_P0_A pn vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTN_P0_B pn vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTN_P1_A pn vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTN_P1_B pn vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTP_P0_A pp vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTP_P0_B pp vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTP_P1_A pp vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+XPTP_P1_B pp vctrl vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=746.05715 nf=48 ad=216.35657 as=216.35657 pd=1519.9543 ps=1519.9543
+
+* --- Input-tracking replica: srep ~ tail node voltage ---
+XR1_A0 vdd vocm srep vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=108.6116016 nf=9 ad=31.49736446 as=31.49736446 pd=222.4432032 ps=222.4432032
+XT1 srep iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=19.2 nf=2 ad=5.568 as=5.568 pd=39.56 ps=39.56
+
+* --- NMOS cascode gate rail: vcn = srep + I*R1 + Vgs(matched to ncasc) ---
+XPB2 vcn vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.7 w=16 nf=1 ad=4.64 as=4.64 pd=32.58 ps=32.58
+XD1 vcn vcn x1 vss sky130_fd_pr__nfet_01v8 l=0.7 w=12.84 nf=3 ad=3.7236 as=3.7236 pd=27.42 ps=27.42
+R1 x1 srep 100k
+
+* --- PMOS cascode gate rail: vbpc = vdd - I*R2 - Vsg(matched to pcasc) ---
+RB2 vdd x2 120k
+XDP1 vbpc vbpc x2 x2 sky130_fd_pr__pfet_01v8 l=0.35 w=24.96 nf=3 ad=7.2384 as=7.2384 pd=51.66 ps=51.66
+XT4 vbpc iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=9.6 nf=1 ad=2.784 as=2.784 pd=19.78 ps=19.78
+
+* --- PMOS mirror master rail ---
+XPM vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.7 w=19.2 nf=1 ad=5.568 as=5.568 pd=38.98 ps=38.98
+XT5 vbp iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=11.52 nf=1 ad=3.3408 as=3.3408 pd=23.62 ps=23.62
+
+* --- Common-mode sense ---
+RSP voutp vcm_sense 4.7Meg
+RSN voutn vcm_sense 4.7Meg
+CSP voutp vcm_sense 150f
+CSN voutn vcm_sense 150f
+
+* --- CMFB error amplifier (load density-matched to XPTN/XPTP) ---
+XCMS dg vcm_sense cmt vss sky130_fd_pr__nfet_01v8 l=0.5 w=4.8 nf=1 ad=1.392 as=1.392 pd=10.18 ps=10.18
+XCMR vctrl vocm cmt vss sky130_fd_pr__nfet_01v8 l=0.5 w=4.8 nf=1 ad=1.392 as=1.392 pd=10.18 ps=10.18
+XCMT cmt iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=9.6 nf=1 ad=2.784 as=2.784 pd=19.78 ps=19.78
+XCML dg dg vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=43.885714 nf=4 ad=12.726857 as=12.726857 pd=90.091428 ps=90.091428
+XCMLO vctrl dg vdd vdd sky130_fd_pr__pfet_01v8 l=4 w=43.885714 nf=4 ad=12.726857 as=12.726857 pd=90.091428 ps=90.091428
+
+* --- CM loop Miller compensation with series zero ---
+CCP vctrl zp 0.39p
+RZP zp voutp 3k
+CCN vctrl zn 0.39p
+RZN zn voutn 3k
+
+XTLREF_0 tlref tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=384 nf=32 ad=111.36 as=111.36 pd=786.56 ps=786.56
+XTLBIAS_0 tlref vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.7 w=80 nf=7 ad=23.2 as=23.2 pd=164.06 ps=164.06
+XTLL_0 tail tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XTLL_1 tail tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XTLL_2 tail tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XTLL_3 tail tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XILP_0_A0 a1 vinp tail vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XILP_0_A1 a1 vinp tail vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XILP_1_A0 a1 vinp tail vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XILP_1_A1 a1 vinp tail vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XILN_0_A0 a2 vinn tail vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=338.788482 nf=28 ad=98.24865978 as=98.24865978 pd=693.816964 ps=693.816964
+XTLR_0 tail2 tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XTLR_1 tail2 tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XTLR_2 tail2 tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XTLR_3 tail2 tlref vss vss sky130_fd_pr__nfet_01v8 l=4 w=652.8 nf=54 ad=189.312 as=189.312 pd=1336.92 ps=1336.92
+XIRP_0_A0 a1 vinp tail2 vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=338.788482 nf=28 ad=98.24865978 as=98.24865978 pd=693.816964 ps=693.816964
+XIRN_0_A0 a2 vinn tail2 vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XIRN_0_A1 a2 vinn tail2 vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XIRN_1_A0 a2 vinn tail2 vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+XIRN_1_A1 a2 vinn tail2 vss sky130_fd_pr__nfet_01v8 l=5.656854249 w=376.9021863 nf=31 ad=109.301634 as=109.301634 pd=771.7843725 ps=771.7843725
+* 20 parallel nominal 0.8 pF MIM cells = 16 pF at each input.
+* The selected continuous model uses W/L directly; no ignored mf multiplier.
+XCLINP0 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP1 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP2 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP3 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP4 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP5 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP6 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP7 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP8 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP9 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP10 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP11 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP12 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP13 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP14 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP15 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP16 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP17 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP18 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINP19 vinp vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN0 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN1 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN2 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN3 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN4 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN5 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN6 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN7 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN8 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN9 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN10 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN11 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN12 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN13 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN14 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN15 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN16 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN17 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN18 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XCLINN19 vinn vss sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+.ends ota_stage1

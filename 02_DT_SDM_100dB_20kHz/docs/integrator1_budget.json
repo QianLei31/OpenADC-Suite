@@ -1,0 +1,112 @@
+{
+  "status": "analytical estimates only; assumptions not signed off",
+  "fs_MHz": 5.12,
+  "period_ns": 195.3125,
+  "half_period_ns": 97.65625,
+  "signal_rms_V": 0.282842712474619,
+  "total_noise_distortion_limit_uV": 2.82842712474619,
+  "sampling_Cmin_pF_per_side_125C": 59.64685322808161,
+  "sampling_noise_uV": [
+    {
+      "Cs_pF_per_side": 64,
+      "temperature_C": 27,
+      "noise_uV": 1.005844489999087
+    },
+    {
+      "Cs_pF_per_side": 64,
+      "temperature_C": 125,
+      "noise_uV": 1.1584706287307573
+    },
+    {
+      "Cs_pF_per_side": 96,
+      "temperature_C": 27,
+      "noise_uV": 0.8212685870292469
+    },
+    {
+      "Cs_pF_per_side": 96,
+      "temperature_C": 125,
+      "noise_uV": 0.9458873074638563
+    },
+    {
+      "Cs_pF_per_side": 128,
+      "temperature_C": 27,
+      "noise_uV": 0.7112394596974789
+    },
+    {
+      "Cs_pF_per_side": 128,
+      "temperature_C": 125,
+      "noise_uV": 0.8191624373809617
+    }
+  ],
+  "ota1_effective_white_density_nV_sqrtHz_for_0p8uV": 5.65685424949238,
+  "example": {
+    "Cs_pF_per_side": 96.0,
+    "Ci_pF_per_side": 192.0,
+    "Cp_pF_per_side": 10.0,
+    "CL_pF_per_side": 10.0,
+    "a1": 0.5,
+    "beta": 0.6442953020134228,
+    "effective_load_pF_per_side": 78.29530201342283,
+    "single_stage_effective_gm_mS_at_100MHz": 49.19438912319265,
+    "peak_current_mA_at_25V_per_us": 1.9573825503355706,
+    "approx_switched_input_resistance_ohm_per_side": 2034.505208333333,
+    "Rpath_max_ohm_for_85ns_1ppm_sampling": 64.0885954197507
+  },
+  "settling_min_fu_MHz": [
+    {
+      "beta": 0.4,
+      "dynamic_relative_error": 1e-05,
+      "linear_settling_ns": 65.0,
+      "fu_MHz": 70.4745768153296
+    },
+    {
+      "beta": 0.4,
+      "dynamic_relative_error": 1e-06,
+      "linear_settling_ns": 65.0,
+      "fu_MHz": 84.5694921783955
+    },
+    {
+      "beta": 0.6442953020134228,
+      "dynamic_relative_error": 1e-05,
+      "linear_settling_ns": 65.0,
+      "fu_MHz": 43.752966439517124
+    },
+    {
+      "beta": 0.6442953020134228,
+      "dynamic_relative_error": 1e-06,
+      "linear_settling_ns": 65.0,
+      "fu_MHz": 52.503559727420544
+    },
+    {
+      "beta": 0.65,
+      "dynamic_relative_error": 1e-05,
+      "linear_settling_ns": 65.0,
+      "fu_MHz": 43.368970347895136
+    },
+    {
+      "beta": 0.65,
+      "dynamic_relative_error": 1e-06,
+      "linear_settling_ns": 65.0,
+      "fu_MHz": 52.04276441747416
+    }
+  ],
+  "finite_loop_gain_error_proxy_ppm": [
+    {
+      "A0_dB": 80,
+      "beta": 0.6,
+      "error_ppm": 166.66666666666666
+    },
+    {
+      "A0_dB": 90,
+      "beta": 0.6,
+      "error_ppm": 52.70462766947299
+    },
+    {
+      "A0_dB": 100,
+      "beta": 0.6,
+      "error_ppm": 16.666666666666668
+    }
+  ],
+  "required_single_ended_SR_V_per_us": 20.0,
+  "first_stage_distortion_budget_dBc": -115.05149978319906
+}

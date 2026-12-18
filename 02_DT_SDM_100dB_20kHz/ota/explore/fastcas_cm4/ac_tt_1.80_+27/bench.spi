@@ -1,0 +1,42 @@
+* SDM first-integrator OTA characterization
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/ota/candidates/fastcas_cm4.spi"
+.options reltol=2e-5 abstol=1e-12 vntol=1e-7 gmin=1e-12 method=gear
+.temp 27
+.param supply=1.8 vcm=0.9
+.param cs=2e-11 ci=1.68748096704e-11 cp=1.68748096704e-12 cl=2e-12
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref 5e-05
+VCM vocm vss {vcm}
+
+VDIFF vid vss DC 0 AC 1
+EIP vinp vocm vid vss 0.5
+EIN vinn vocm vid vss -0.5
+XOTA vss iref vdd vinn vinp vocm outn outp ota_stage1
+CLP outp vss 1.14904142752e-11
+CLN outn vss 1.14904142752e-11
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+op
+let power_w=-v(vdd)*i(vdd)
+let output_cm=(v(outp)+v(outn))/2
+let output_diff=v(outp)-v(outn)
+print power_w output_cm output_diff
+print v(xota.tail) v(xota.a1) v(xota.a2) v(xota.pn) v(xota.pp) v(xota.vcn) v(xota.vbpc) v(xota.vctrl)
+ac dec 100 1 1G
+let ad=v(outp)-v(outn)
+let ar=real(ad)
+let ai=imag(ad)
+wrdata ac.dat ar ai
+noise v(outp,outn) VDIFF dec 100 1 1G
+setplot noise1
+wrdata noise.dat onoise_spectrum inoise_spectrum
+setplot noise2
+print onoise_total inoise_total
+quit
+.endc
+.end

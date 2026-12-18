@@ -1,0 +1,50 @@
+{
+  "algorithmVersion": 2,
+  "backend": "matlab",
+  "samples": 529532,
+  "grid_LSB": 0.125,
+  "direction": 1,
+  "elapsed_s": 253.8489715,
+  "corrected": {
+    "covered_all_transitions": true,
+    "nonmonotonic_steps": 0,
+    "max_backward_LSB": 0,
+    "unobserved_interior_codes_at_grid": 4,
+    "DNL_min_LSB": -1,
+    "DNL_max_LSB": 1.016190377301168,
+    "INL_peak_LSB": 0.949086839649654,
+    "gain_error_ppm": 8095.1886505840066,
+    "offset_equivalent_V": 4.5776367185723643E-7,
+    "density_min_LSB": -1,
+    "density_max_LSB": 1.016190377301168
+  },
+  "weighted": {
+    "covered_all_transitions": true,
+    "nonmonotonic_steps": 21,
+    "max_backward_LSB": 1,
+    "unobserved_interior_codes_at_grid": 4,
+    "DNL_min_LSB": null,
+    "DNL_max_LSB": null,
+    "INL_peak_LSB": null,
+    "gain_error_ppm": null,
+    "offset_equivalent_V": null,
+    "density_min_LSB": -1,
+    "density_max_LSB": 1.016190377301168
+  },
+  "clipped": {
+    "covered_all_transitions": true,
+    "nonmonotonic_steps": 0,
+    "max_backward_LSB": 0,
+    "unobserved_interior_codes_at_grid": 4,
+    "DNL_min_LSB": -1,
+    "DNL_max_LSB": 1.016190377301168,
+    "INL_peak_LSB": 0.949086839649654,
+    "gain_error_ppm": 8095.1886505840066,
+    "offset_equivalent_V": 4.5776367185723643E-7,
+    "density_min_LSB": -1,
+    "density_max_LSB": 1.016190377301168
+  },
+  "projected_words": 643,
+  "recovery_words": 2,
+  "max_departure_from_weighted_codes": 1
+}

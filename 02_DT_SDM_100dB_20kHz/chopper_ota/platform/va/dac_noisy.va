@@ -1,0 +1,29 @@
+// dac_element.va with physical switch thermal noise (4kT*g) and a finite,
+// realistic on-resistance. During p2 connects bp to vn (q=1) or vp (q=0).
+`include "constants.vams"
+`include "disciplines.vams"
+module dac_noisy(bp, vp, vn, p2, q);
+inout bp, vp, vn;
+input p2, q;
+electrical bp, vp, vn, p2, q;
+parameter real ron = 200.0 from (0:inf);
+parameter real roff = 1e8 from (0:inf);
+parameter real vth = 0.9;
+parameter real tr = 1n from (0:inf];
+integer p2_st, q_st;
+real g, sel;
+analog begin
+  @(initial_step) begin
+    p2_st = (V(p2) > vth) ? 1 : 0;
+    q_st  = (V(q)  > vth) ? 1 : 0;
+  end
+  @(cross(V(p2) - vth, +1)) p2_st = 1;
+  @(cross(V(p2) - vth, -1)) p2_st = 0;
+  @(cross(V(q) - vth, +1))  q_st = 1;
+  @(cross(V(q) - vth, -1))  q_st = 0;
+  g   = transition(p2_st ? 1.0/ron : 1.0/roff, 0, tr, tr);
+  sel = transition(q_st ? 1.0 : 0.0, 0, tr, tr);
+  I(bp) <+ g * (V(bp) - (sel*V(vn) + (1.0-sel)*V(vp)));
+  I(bp) <+ white_noise(4.0 * `P_K * $temperature * g, "thermal");
+end
+endmodule

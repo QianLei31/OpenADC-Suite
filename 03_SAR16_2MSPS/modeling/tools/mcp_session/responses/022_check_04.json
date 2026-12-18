@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code_issues\":[{\"description\":\"此处之前隐藏了一条代码分析器消息，但该消息不再产生。\",\"end_column\":112,\"fixable\":false,\"line\":6,\"severity\":\"info\",\"start_column\":102}]}"
+    }
+  ],
+  "structuredContent": {
+    "code_issues": [
+      {
+        "description": "此处之前隐藏了一条代码分析器消息，但该消息不再产生。",
+        "end_column": 112,
+        "fixable": false,
+        "line": 6,
+        "severity": "info",
+        "start_column": 102
+      }
+    ]
+  }
+}

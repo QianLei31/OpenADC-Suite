@@ -1,0 +1,1 @@
+{"params": {"name": "evaluate_matlab_code", "arguments": {"code": "out=sim('sar16_time_domain'); disp(size(out.frames.signals.values)); disp(size(out.frames.time)); disp(size(out.trace.signals.values)); disp(out.frames.time(1:min(4,end)));", "project_path": "E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink"}}}

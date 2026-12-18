@@ -1,0 +1,1 @@
+{"params": {"name": "evaluate_matlab_code", "arguments": {"code": "Simulink.fileGenControl('set','CacheFolder',fullfile(pwd,'build','static_cache'),'CodeGenFolder',fullfile(pwd,'build','static_codegen'),'createDir',true); verify_sar16_native_static_v2;", "project_path": "E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink"}}}

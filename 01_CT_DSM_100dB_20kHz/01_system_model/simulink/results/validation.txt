@@ -1,0 +1,18 @@
+Simulink ct_sdm3_full vs MATLAB (model/, verified exact CT integration). 27-Sep-2026 03:34:37
+ideal loop                                                 Simulink  114.81 dB | MATLAB  114.81 dB | codes equal 1.0000 (first diff NaN) | 5.8 s
+linear OTAs: GBW 20/10/5 MHz, A0 70/60/60 dB, Cp/C 0.1     Simulink  112.77 dB | MATLAB  112.77 dB | codes equal 1.0000 (first diff NaN) | 2.6 s
+OTA1 tanh: GBW 17.6 MHz, A0 93 dB, Cp/C 0.05, Vlin 67 mV   Simulink  112.59 dB | MATLAB  114.52 dB | codes equal 0.8172 (first diff 1585) | 2.1 s
+DAC mismatch 0.5 %, DWA                                    Simulink  112.13 dB | MATLAB  113.35 dB | codes equal 0.7362 (first diff 31) | 1.5 s
+comparator offsets [-30 20 -10 0 10 -20 30] mV             Simulink  108.88 dB | MATLAB  108.88 dB | codes equal 1.0000 (first diff NaN) | 1.6 s
+RC time constants x1.2                                     Simulink  111.03 dB | MATLAB  111.03 dB | codes equal 1.0000 (first diff NaN) | 1.4 s
+Rin+Rdac thermal noise (Rin 5.1k)        Simulink avg 105.65 dB [104.2 107 106.3 105.6] | MATLAB avg 105.13 dB [104 105.2 105.2 106.4]
+DAC edge jitter 20 ps                    Simulink avg 109.30 dB [109.2 108.4 109.6 110.2] | MATLAB avg 109.60 dB [108.3 110 110.4 110.1]
+preset circuit_v2_r68  (Rin 6.8k): noiseless 114.79 dB (HD3 -116.4 dBc); with noise avg 102.76 dB [101.5 102.2 104.8 103.1]
+preset circuit_v2      (Rin 5.1k): noiseless 113.33 dB (HD3 -114.4 dBc); with noise avg 103.91 dB [102.4 103.9 106.6 103.8]
+Spectre CT hybrid (OTA1-CT v2 transistor, N=8192, 4 seeds): Rin 6.8k 102.1 dB, Rin 5.1k 103.05 dB; noiseless 115.6 dB.
+
+--- part 2, 27-Sep-2026 03:36:38 ---
+DAC mismatch 0.5 %, DWA, same weights: Simulink 113.35 dB | MATLAB 113.35 dB | codes equal 1.0000
+OTA1 tanh (GBW 17.6 MHz, A0 93 dB, Cp/C 0.05, Vlin 67 mV), 4 phases: Simulink avg 113.47 dB [112.6 113.7 113.4 114.4] | MATLAB avg 113.42 dB [114.5 112.8 113.6 112.9]
+preset circuit_v2_r68 noiseless, 4 phases: avg 113.87 dB [114.8 114.7 113.5 112.8]
+preset circuit_v2 noiseless, 4 phases: avg 113.19 dB [113.3 113.2 113.8 112.5]

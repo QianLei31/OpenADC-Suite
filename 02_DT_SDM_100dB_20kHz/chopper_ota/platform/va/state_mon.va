@@ -1,0 +1,19 @@
+// Logs the differential input and the three integrator states at the p1
+// falling edge, the instant the top plates open (bottom-plate sampling).
+`include "constants.vams"
+`include "disciplines.vams"
+module state_mon(p1, vip, vin, x1p, x1n, x2p, x2n, x3p, x3n, vcm);
+input p1, vip, vin, x1p, x1n, x2p, x2n, x3p, x3n, vcm;
+electrical p1, vip, vin, x1p, x1n, x2p, x2n, x3p, x3n, vcm;
+parameter real vth = 0.9;
+parameter string logfile = "states.txt";
+integer fh;
+analog begin
+  @(initial_step) fh = $fopen(logfile, "w");
+  @(cross(V(p1) - vth, -1, 1e-13))
+    $fstrobe(fh, "%.15e %.17e %.17e %.17e %.17e %.17e", $abstime, V(vip, vin),
+             V(x1p, x1n), V(x2p, x2n), V(x3p, x3n),
+             0.5 * (V(x1p) + V(x1n)) - V(vcm));
+  @(final_step) $fclose(fh);
+end
+endmodule

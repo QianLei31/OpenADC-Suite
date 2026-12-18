@@ -1,0 +1,35 @@
+// Ideal DAC element for the all-ideal SDM platform.
+// During p2, connects bp to the reference selected by the thermometer bit:
+//   q = 1 -> bp toward vn ; q = 0 -> bp toward vp   (matches int1 polarity:
+//   XVP bp vn e / XVN bp vp eb in the transistor netlist).
+// Outside p2 the element is open (goff); bp then floats as in the real SC phase.
+// q only changes while p2 is low (decision at pq, p2 rises later), so the
+// selection transition never disturbs the active feedback interval.
+// Control inputs are resolved by cross events so transition() only ever sees
+// piecewise-constant expressions (no VACOMP-1116).
+`include "constants.vams"
+`include "disciplines.vams"
+module dac_element(bp, vp, vn, p2, q);
+inout bp, vp, vn;
+input p2, q;
+electrical bp, vp, vn, p2, q;
+parameter real ron = 1.0;
+parameter real roff = 1e8;
+parameter real vth = 0.9;
+parameter real tr = 1n from (0:inf];
+integer p2_st, q_st;
+real g, sel;
+analog begin
+  @(initial_step) begin
+    p2_st = (V(p2) > vth) ? 1 : 0;
+    q_st  = (V(q)  > vth) ? 1 : 0;
+  end
+  @(cross(V(p2) - vth, +1)) p2_st = 1;
+  @(cross(V(p2) - vth, -1)) p2_st = 0;
+  @(cross(V(q) - vth, +1))  q_st = 1;
+  @(cross(V(q) - vth, -1))  q_st = 0;
+  g   = transition( p2_st ? 1.0/ron : 1.0/roff, 0, tr, tr );
+  sel = transition( q_st ? 1.0 : 0.0, 0, tr, tr );
+  I(bp) <+ g * ( V(bp) - ( sel*V(vn) + (1.0-sel)*V(vp) ) );
+end
+endmodule

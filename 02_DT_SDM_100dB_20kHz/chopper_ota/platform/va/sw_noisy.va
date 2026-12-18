@@ -1,0 +1,26 @@
+// Ideal switch with physical thermal noise, for kT/C in transient noise.
+// Same switching law as sw_ideal.va (conductance ramps between 1/ron and
+// 1/roff over tr, enable resolved by cross events), plus a thermal current
+// noise 4kT*g(t) in parallel. The sampled kT/C appears only if the transient
+// noise bandwidth (noisefmax) covers the switch RC corner.
+`include "constants.vams"
+`include "disciplines.vams"
+module sw_noisy(a, b, en);
+inout a, b;
+input en;
+electrical a, b, en;
+parameter real ron = 200.0 from (0:inf);
+parameter real roff = 1e8 from (0:inf);
+parameter real vth = 0.9;
+parameter real tr = 1n from (0:inf];
+integer st;
+real g;
+analog begin
+  @(initial_step) st = (V(en) > vth) ? 1 : 0;
+  @(cross(V(en) - vth, +1)) st = 1;
+  @(cross(V(en) - vth, -1)) st = 0;
+  g = transition(st ? 1.0/ron : 1.0/roff, 0, tr, tr);
+  I(a, b) <+ g * V(a, b);
+  I(a, b) <+ white_noise(4.0 * `P_K * $temperature * g, "thermal");
+end
+endmodule

@@ -1,0 +1,28 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code_issues\":[{\"description\":\"此关键字可能未与其在第 8 行上的匹配 END 对齐。\",\"end_column\":2,\"fixable\":false,\"line\":6,\"severity\":\"warning\",\"start_column\":1},{\"description\":\"检查变量是否为矩阵时，请考虑使用 ISMATRIX。\",\"end_column\":8,\"fixable\":false,\"line\":6,\"severity\":\"info\",\"start_column\":4}]}"
+    }
+  ],
+  "structuredContent": {
+    "code_issues": [
+      {
+        "description": "此关键字可能未与其在第 8 行上的匹配 END 对齐。",
+        "end_column": 2,
+        "fixable": false,
+        "line": 6,
+        "severity": "warning",
+        "start_column": 1
+      },
+      {
+        "description": "检查变量是否为矩阵时，请考虑使用 ISMATRIX。",
+        "end_column": 8,
+        "fixable": false,
+        "line": 6,
+        "severity": "info",
+        "start_column": 4
+      }
+    ]
+  }
+}

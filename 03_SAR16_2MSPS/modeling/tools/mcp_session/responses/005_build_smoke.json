@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "警告: The model name 'sar16_time_domain' is shadowing another name in the MATLAB workspace or path. Type \"which -all sar16_time_domain\" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.\nBuilt E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\models\\sar16_time_domain.slx\n\n错误使用 run_sar16\nIncomplete conversion stream: 1"
+    }
+  ]
+}

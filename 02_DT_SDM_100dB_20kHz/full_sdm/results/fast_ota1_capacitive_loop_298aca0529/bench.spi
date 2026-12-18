@@ -1,0 +1,34 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/fast_ota1_capacitive_loop_298aca0529/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+IREF vdd iref 35u
+VT1 ip ap DC 0 AC .5
+VT2 im an DC 0 AC -.5
+XO 0 iref vdd im ip vcm on op ota1
+CFP on ap 40p
+CFN op an 40p
+CSP ap vcm 20p
+CSN an vcm 20p
+RDP on ap 1T noisy=0
+RDN op an 1T noisy=0
+CLP op 0 3p
+CLN on 0 3p
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 1 1G
+let loop=-(v(ap)-v(an))/(v(ip)-v(im))
+let lr=real(loop)
+let li=imag(loop)
+wrdata loop.dat lr li
+quit
+.endc
+.end

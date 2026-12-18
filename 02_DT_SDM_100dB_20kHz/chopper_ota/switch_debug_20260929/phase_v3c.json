@@ -1,0 +1,23 @@
+{
+  "source": "/tmp/sim_work/chop_review/int1node_full_v3c/psf/tran.tran.tran",
+  "TS_s": 1.953125e-07,
+  "note": "Mean 50% edges and 10-90% slew from an existing transistor v3c run; 10-90% widths divided by 0.8 for linear PWL ramps.",
+  "p1": {
+    "rise_s": 1.579547459894641e-08,
+    "rise_ramp_s": 1.523941290090605e-10,
+    "fall_s": 1.0041045880882435e-07,
+    "fall_ramp_s": 1.4289337082948204e-10
+  },
+  "p1l": {
+    "rise_s": 1.879433441775894e-08,
+    "rise_ramp_s": 1.607996896802716e-10,
+    "fall_s": 1.0514434586582297e-07,
+    "fall_ramp_s": 1.3504476876344275e-10
+  },
+  "p2": {
+    "rise_s": 1.2393175110822373e-07,
+    "rise_ramp_s": 1.6689876888587507e-10,
+    "fall_s": 1.2423905304151718e-08,
+    "fall_ramp_s": 1.4622555511280688e-10
+  }
+}

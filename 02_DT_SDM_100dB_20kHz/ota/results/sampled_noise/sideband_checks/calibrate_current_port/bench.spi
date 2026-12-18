@@ -1,0 +1,31 @@
+* SDM first-integrator OTA characterization
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/ota/ota_stage1.spi"
+.options reltol=2e-5 abstol=1e-12 vntol=1e-7 gmin=1e-12 method=gear
+.temp 27
+.param supply=1.8 vcm=0.9
+.param cs=2e-11 ci=1.68748096704e-11 cp=1.68748096704e-12 cl=2e-12
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref 5e-05
+VCM vocm vss {vcm}
+
+VINP vinp vss 0.9
+VINN vinn vss 0.9
+INOISE xota.a1 xota.tail DC 0 AC 1
+XOTA vss iref vdd vinn vinp vocm outn outp ota_stage1
+CLP outp vss 1.14904142752e-11
+CLN outn vss 1.14904142752e-11
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 1 1G
+let response=v(outp)-v(outn)
+let hr=real(response)
+let hi=imag(response)
+wrdata port_transfer.dat hr hi
+quit
+.endc
+.end

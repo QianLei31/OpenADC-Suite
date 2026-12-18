@@ -1,0 +1,29 @@
+// Chop clock generator: toggles chp/chpb on every rising edge of clk.
+// f_chop = fs/2; the toggle coincides with the sampling-phase start (p1 rises
+// 18 ns after clk), giving the OTA the full p1 window to absorb the swap kick
+// before integration starts at p2. Event-driven; transition() filters only the
+// integer logic variables (VACOMP-1116 constraint).
+`include "disciplines.vams"
+
+module chop_gen (clk, chp, chpb);
+    input clk;
+    output chp, chpb;
+    electrical clk, chp, chpb;
+
+    parameter real vth = 0.9;
+    parameter real vdd = 1.8;
+    parameter real tr = 250p;
+
+    integer st;
+
+    analog begin
+        @(initial_step) begin
+            st = 0;
+        end
+        @(cross(V(clk) - vth, +1)) begin
+            st = (st == 0);
+        end
+        V(chp)  <+ transition(vdd * st, 0, tr, tr);
+        V(chpb) <+ transition(vdd * (st == 0), 0, tr, tr);
+    end
+endmodule

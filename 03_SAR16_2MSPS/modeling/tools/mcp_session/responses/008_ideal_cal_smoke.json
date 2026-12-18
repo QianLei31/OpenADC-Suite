@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "ideal_1024: 1024 codes, 8.13 s runtime; weighted SNDR 96.451 dB, SFDR 113.031 dBc; interval SNDR 96.451 dB\ntarget_M64_1024: 1024 codes, 18.23 s runtime; weighted SNDR 93.394 dB, SFDR 102.559 dBc; interval SNDR 93.365 dB\n             nominal: [1x1 struct]\n            weighted: [1x1 struct]\n            interval: [1x1 struct]\n    invalidIntervals: 5\n         periodError: 3.6729e-19\n              trim_V: 4.5000e-04\n          metaEvents: 1\n\n"
+    }
+  ]
+}

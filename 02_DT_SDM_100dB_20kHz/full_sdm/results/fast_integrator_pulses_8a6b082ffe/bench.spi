@@ -1,0 +1,49 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/fast_integrator_pulses_8a6b082ffe/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+
+VCLK clk 0 PULSE(0 1.8 2n 500p 500p 9.715625e-08 1.953125e-07)
+VRST rst 0 PWL(0 1.8 500n 1.8 501n 0)
+XR rst rstb vdd 0 invbuf
+XPH vdd 0 clk rst p1 p1b ps psb pq pqb p2 p2b p1l p1lb phases
+CQ pq 0 1p
+VU1 u1 0 PWL(0 -0.114285714286 3.125e-06 -0.114285714286 3.126e-06 -0.0642857142857 3.3203125e-06 -0.0642857142857 3.3213125e-06 -0.114285714286 4.6875e-06 -0.114285714286 4.6885e-06 -0.164285714286 4.8828125e-06 -0.164285714286 4.8838125e-06 -0.114285714286)
+EP1 ip1 vcm u1 0 .5
+EN1 im1 vcm u1 0 -.5
+IREF1 vdd ref1 35u
+XI1 vdd 0 vcm vp vn ip1 im1 ref1 p1 p1b p1l p1lb p2 p2b rst rstb vdd 0 vdd 0 vdd 0 0 vdd 0 vdd 0 vdd 0 vdd op1 on1 int1
+CLP1 op1 0 3p
+CLN1 on1 0 3p
+VU2 u2 0 PWL(0 0 3.125e-06 0 3.126e-06 0.05 3.3203125e-06 0.05 3.3213125e-06 0 4.6875e-06 0 4.6885e-06 -0.05 4.8828125e-06 -0.05 4.8838125e-06 0)
+EP2 ip2 vcm u2 0 .5
+EN2 im2 vcm u2 0 -.5
+IREF2 vdd ref2 3u
+XI2 vdd 0 vcm ip2 im2 ref2 p1 p1b p1l p1lb p2 p2b rst rstb op2 on2 int2
+CLP2 op2 0 1p
+CLN2 on2 0 1p
+VU3 u3 0 PWL(0 0 3.125e-06 0 3.126e-06 0.05 3.3203125e-06 0.05 3.3213125e-06 0 4.6875e-06 0 4.6885e-06 -0.05 4.8828125e-06 -0.05 4.8838125e-06 0)
+EP3 ip3 vcm u3 0 .5
+EN3 im3 vcm u3 0 -.5
+IREF3 vdd ref3 1.5u
+XI3 vdd 0 vcm ip3 im3 ref3 p1 p1b p1l p1lb p2 p2b rst rstb op3 on3 int3
+CLP3 op3 0 0.15p
+CLN3 on3 0 0.15p
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+tran 500p 6.25e-06 0 2n
+let x1=v(op1)-v(on1)
+let x2=v(op2)-v(on2)
+let x3=v(op3)-v(on3)
+wrdata steps.dat v(u1) v(u2) v(u3) x1 x2 x3 v(p1) v(p2)
+quit
+.endc
+.end

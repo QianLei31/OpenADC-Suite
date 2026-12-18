@@ -1,0 +1,26 @@
+[
+  {
+    "chip_seed": 2.026102E+7,
+    "SNDR_dB": 93.346627391241014,
+    "maximum_SEM_LSB": 0.0032014255881695113,
+    "static_backsteps": 0,
+    "weighted_backsteps": 78,
+    "unobserved_codes_at_grid": 4,
+    "fine_regions": 256,
+    "fine_samples": 71672,
+    "fine_backsteps": 0,
+    "remaining_unobserved_after_refinement": 2
+  },
+  {
+    "chip_seed": 2.0261021E+7,
+    "SNDR_dB": 93.398249898788038,
+    "maximum_SEM_LSB": 0.0031587586680580969,
+    "static_backsteps": 0,
+    "weighted_backsteps": 21,
+    "unobserved_codes_at_grid": 4,
+    "fine_regions": 200,
+    "fine_samples": 55248,
+    "fine_backsteps": 0,
+    "remaining_unobserved_after_refinement": 2
+  }
+]

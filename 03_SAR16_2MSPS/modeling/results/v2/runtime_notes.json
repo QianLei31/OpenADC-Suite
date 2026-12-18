@@ -1,0 +1,20 @@
+{
+  "incomplete_runs": [
+    {
+      "outcome": "interrupted",
+      "reason": "Unbounded default Scope display buffers exhausted free physical memory; owned MCP MATLAB process stopped after ownership check.",
+      "mode": "accelerator"
+    },
+    {
+      "event_time_local": "2026-10-19T21:30:02-04:00",
+      "exception": "0xc0000374",
+      "fault_module": "ntdll.dll",
+      "mode": "accelerator",
+      "outcome": "process_crash",
+      "root_cause": "not established"
+    }
+  ],
+  "rerun_mode": "rapid-accelerator",
+  "scope_history_limit": 60000,
+  "MATLAB": "R2022b"
+}

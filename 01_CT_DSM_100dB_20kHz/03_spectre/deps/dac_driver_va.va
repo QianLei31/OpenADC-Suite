@@ -1,0 +1,28 @@
+`include "constants.vams"
+`include "disciplines.vams"
+// Voltage drivers only. Fourteen unit resistors are in dac3_nrz/schematic.
+module dac_driver_va(code,cm,dp,dn,p0,n0,p1,n1,p2,n2,p3,n3,p4,n4,p5,n5,p6,n6);
+inout code,cm,dp,dn,p0,n0,p1,n1,p2,n2,p3,n3,p4,n4,p5,n5,p6,n6;
+electrical code,cm,dp,dn,p0,n0,p1,n1,p2,n2,p3,n3,p4,n4,p5,n5,p6,n6;
+parameter real fs=5.12e6, vref=0.8, td=19.53125n, tr=10p;
+real q,s0,s1,s2,s3,s4,s5,s6;
+integer k;
+analog begin
+ @(initial_step) begin q=0;s0=0;s1=0;s2=0;s3=0;s4=0;s5=0;s6=0;end
+ @(timer(td-tr/2,1/fs)) begin
+  k=$rtoi(floor(V(code)+0.5));if(k<0) k=0;if(k>7) k=7;
+  q=(2*k-7)*vref/7;
+  s0=(k>0)?1:-1;s1=(k>1)?1:-1;s2=(k>2)?1:-1;s3=(k>3)?1:-1;
+  s4=(k>4)?1:-1;s5=(k>5)?1:-1;s6=(k>6)?1:-1;
+ end
+ V(dp,cm)<+0.5*transition(q,0,tr,tr);
+ V(dn,cm)<+-0.5*transition(q,0,tr,tr);
+ V(p0,cm)<+0.5*vref*transition(s0,0,tr,tr);V(n0,cm)<+-0.5*vref*transition(s0,0,tr,tr);
+ V(p1,cm)<+0.5*vref*transition(s1,0,tr,tr);V(n1,cm)<+-0.5*vref*transition(s1,0,tr,tr);
+ V(p2,cm)<+0.5*vref*transition(s2,0,tr,tr);V(n2,cm)<+-0.5*vref*transition(s2,0,tr,tr);
+ V(p3,cm)<+0.5*vref*transition(s3,0,tr,tr);V(n3,cm)<+-0.5*vref*transition(s3,0,tr,tr);
+ V(p4,cm)<+0.5*vref*transition(s4,0,tr,tr);V(n4,cm)<+-0.5*vref*transition(s4,0,tr,tr);
+ V(p5,cm)<+0.5*vref*transition(s5,0,tr,tr);V(n5,cm)<+-0.5*vref*transition(s5,0,tr,tr);
+ V(p6,cm)<+0.5*vref*transition(s6,0,tr,tr);V(n6,cm)<+-0.5*vref*transition(s6,0,tr,tr);
+end
+endmodule

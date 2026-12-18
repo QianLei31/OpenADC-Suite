@@ -1,0 +1,58 @@
+PASS: ideal bypass, DC gain, CT-noise covariance, DAC levels/normalization.
+ideal                        done
+A0_40dB                      done
+A0_50dB                      done
+A0_60dB                      done
+A0_70dB                      done
+A0_80dB                      done
+GBW_2MHz                     done
+GBW_5MHz                     done
+GBW_10MHz                    done
+GBW_20MHz                    done
+Cp_Ci_0                      done
+Cp_Ci_0.1                    done
+Cp_Ci_0.5                    done
+Cp_Ci_1                      done
+RCtime_x0.7                  done
+RCtime_x0.8                  done
+RCtime_x1.2                  done
+RCtime_x1.3                  done
+ELDerror_-0.05Ts             done
+ELDerror_-0.02Ts             done
+ELDerror_0.02Ts              done
+ELDerror_0.1Ts               done
+DACsigma_0.001_DWA0          done
+DACsigma_0.001_DWA1          done
+DACsigma_0.005_DWA0          done
+DACsigma_0.005_DWA1          done
+jitter_5ps                   done
+jitter_10ps                  done
+jitter_20ps                  done
+jitter_50ps                  done
+edgeSkew_10ps                done
+edgeSkew_50ps                done
+edgeSkew_200ps               done
+inputNoise_10nVrtHz          done
+inputNoise_20nVrtHz          done
+inputNoise_25nVrtHz          done
+inputNoise_30nVrtHz          done
+comparator_offsets_mV        done
+comparator_noise_1mV         done
+combined_assumed             done
+            Case            fin_Hz    PowerAverage_SNDR_dB    Min_SNDR_dB    Max_SNDR_dB    MaxRetainedOverloads
+    ____________________    ______    ____________________    ___________    ___________    ____________________
+
+    {'combined_assumed'}    4531.2           102.17             101.48         102.57                0          
+    {'combined_assumed'}     18594           102.17             101.52         102.63                0          
+
+DONE E:\analog_Design\ct_dsm_100dB_20kHz\model\nonideal\results
+{错误使用 replace_block
+传递给 REPLACE_BLOCK 的 NewBlock (<simulink/Continuous/Transfer Fcn>)无效。
+请尝试内置/BLOCKTYPE 或有效的模块名称。
+
+出错 build_nonideal_simulink (第 14 行)
+replace_block(model,'BlockType','Integrator','simulink/Continuous/Transfer Fcn','noprompt');
+
+出错 run_nonideal_simulink (第 4 行)
+model=build_nonideal_simulink(p,n);tic;simout=sim(model);elapsed=toc;
+} 

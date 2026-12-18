@@ -1,0 +1,55 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/bootstrap/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+
+VIN vin 0 SIN(0.9 0.3 80000)
+VCLK clk 0 PULSE(0 1.8 2n 500p 500p 9.715625e-08 1.953125e-07)
+VRST rst 0 PWL(0 1.8 500n 1.8 501n 0)
+XPH vdd 0 clk rst p1 p1b ps psb pq pqb p2 p2b p1l p1lb phases
+XBS vdd 0 p1lb vin held boot_switch
+XHOLD_0 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_1 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_2 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_3 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_4 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_5 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_6 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_7 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_8 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_9 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_10 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_11 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_12 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_13 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_14 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_15 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_16 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_17 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_18 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_19 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_20 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_21 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_22 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_23 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+XHOLD_24 held vcm sky130_fd_pr__cap_mim_m3_1 w=19.85 l=19.85
+RH held vcm 100G noisy=0
+.save v(vin) v(held) v(xbs.gb) v(p1l) v(p1lb) v(vdd) i(VDD)
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+tran 200p 26u 0 1n
+let vgs=v(xbs.gb)-v(vin)
+let vgd=v(xbs.gb)-v(held)
+let power=-v(vdd)*i(VDD)
+wrdata bootstrap.dat v(vin) v(held) v(xbs.gb) v(p1l) vgs vgd power
+quit
+.endc
+.end

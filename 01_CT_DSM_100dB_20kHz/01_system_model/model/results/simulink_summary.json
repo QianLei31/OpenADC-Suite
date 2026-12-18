@@ -1,0 +1,9 @@
+{
+  "SNDR_dB": 114.9162629511291,
+  "MATLAB_SNDR_dB": 114.91621747507823,
+  "delta_dB": 4.5476050871684492E-5,
+  "first_different_sample": 25535,
+  "code_equal_fraction": 0.99362521701388884,
+  "elapsed_s": 1.3532629,
+  "samples": 36864
+}

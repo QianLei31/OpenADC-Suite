@@ -1,0 +1,55 @@
+{
+  "order": 3,
+  "quantizer_bits": 3,
+  "fs_Hz": 5120000.0,
+  "BW_Hz": 20000.0,
+  "VDD_V": 1.8,
+  "VCM_V": 0.9,
+  "VREFP_V": 1.3,
+  "VREFN_V": 0.5,
+  "IREF_uA": [
+    35,
+    3,
+    1.5
+  ],
+  "integrator_coefficients": [
+    0.5,
+    1.9181098144002393,
+    0.5019697068237571
+  ],
+  "ota1_input_geometry_scale": 12,
+  "ota1_load_geometry_scale": 7,
+  "quantizer_geometry_scale_down": 8,
+  "sum_small_clamp": true,
+  "quantizer_tail_strength": 4,
+  "integrator_capacitances_pF": {
+    "Cs": [
+      20,
+      2,
+      0.5
+    ],
+    "Ci": [
+      36.578,
+      0.9398836221291664,
+      0.9526471288991495
+    ]
+  },
+  "ci_settling_compensation_factors": [
+    0.91445,
+    0.9014,
+    0.9564
+  ],
+  "bootstrap_later_off_clamp_scale": 2,
+  "feedforward_weights": [
+    1,
+    2.660860998924032,
+    0.773365451897997,
+    0.33583780779711936
+  ],
+  "passive_sum_divisor": 4.770064258619149,
+  "input_peak_V": 0.4,
+  "target_SNDR_dB": 100,
+  "status": "complete transistor netlist generated; performance not yet verified",
+  "DWA_implemented": true,
+  "netlist_sha256": "1e6d9b54666a3dd4e4e0793a14a23d115b9120ce5065f040b7d9f2ef8557b960"
+}

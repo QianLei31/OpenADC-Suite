@@ -1,0 +1,10 @@
+{
+  "gm_S": 0.0029772142211848002,
+  "ro_ohm": 1489145.1857238438,
+  "cout_F": 6.522048609233586e-13,
+  "fp2_Hz": 179821558.54631597,
+  "cin_per_input_F": 2.478716763836163e-12,
+  "A0_dB": 72.93494253213669,
+  "fit_rms_relative": 0.013363264098021785,
+  "note": "Two-pole small-signal fit, static chopper; omits nonlinear capacitances, CMFB dynamics and slew. No ADC performance claim."
+}

@@ -1,0 +1,1 @@
+{"params": {"name": "evaluate_matlab_code", "arguments": {"project_path": "E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink", "code": "disp(version); v=ver; disp({v.Name}); assert(license('test','Simulink')); load_system('simulink'); disp('SAR16_MCP_SIMULINK_READY');"}}}

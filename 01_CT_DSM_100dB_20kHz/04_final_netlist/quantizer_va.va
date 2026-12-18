@@ -1,0 +1,21 @@
+`include "constants.vams"
+`include "disciplines.vams"
+// Ideal 8-level sampled quantizer. First code at t=0 is +Vref/7.
+module quantizer_va(sp,sn,code);
+inout sp,sn,code;
+electrical sp,sn,code;
+parameter real fs=5.12e6, vref=0.8;
+parameter real gain=5.891773945410925;
+integer level;
+real y;
+analog begin
+ @(initial_step) level=4;
+ @(timer(1/fs,1/fs)) begin
+  y=gain*V(sp,sn);
+  level=$rtoi(floor(y/(2*vref/7)))+4;
+  if(level<0) level=0;
+  if(level>7) level=7;
+ end
+ V(code)<+level;
+end
+endmodule

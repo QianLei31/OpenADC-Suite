@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "代码生成成功。\n\ntarget_M4096_900k_8192: 34.05 s, weighted SNDR 93.375 dB, SFDR 102.887 dBc, interval 93.391 dB\ntarget_M4096_100k_8192: 33.40 s, weighted SNDR 94.002 dB, SFDR 113.700 dBc, interval 94.026 dB\noriginal_M256_900k_8192: 5.91 s, weighted SNDR 52.252 dB, SFDR 52.253 dBc, interval 52.252 dB\ntarget_dt_half_2048: 1.81 s, weighted SNDR 93.219 dB, SFDR 103.253 dBc, interval 93.256 dB\ntarget_dt_1ns_2048: 0.98 s, weighted SNDR 93.276 dB, SFDR 103.107 dBc, interval 93.291 dB\n\n错误使用 run_sar16\n计算 block_diagram 'sar16_time_domain' 的 'InitFcn' 回调时出错。\n回调字符串为 'sar16_validate(P);'\n\n出错 characterize_sar16 (第 16 行)\nrun_sar16(P,'simulink_M256_900k_4096');\n\n原因:\n    错误使用 run_sar16\n    无法识别的字段名称 \"loadCalibration\"。"
+    }
+  ]
+}

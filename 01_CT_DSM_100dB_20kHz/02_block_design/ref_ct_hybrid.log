@@ -1,0 +1,9 @@
+ideal loop N=8192 bin 7 (4375.00 Hz), phase 0: SNDR 114.81 dB, ND 0.817 uV
+   + white input noise 21.2 nV/rtHz (3 seeds): [102.9 103.6 103.3] dB
+   + white input noise 23.5 nV/rtHz (3 seeds): [102.7 102.7 103.3] dB
+   + white input noise 25.0 nV/rtHz (3 seeds): [102.1 102.6 102.5] dB
+ideal loop N=32768 bin 29 (4531.25 Hz), phase 0: SNDR 115.69 dB, ND 0.738 uV
+   + white input noise 21.2 nV/rtHz (3 seeds): [103.3 104.5 104] dB
+   + white input noise 23.5 nV/rtHz (3 seeds): [102.3 103.8 103.6] dB
+   + white input noise 25.0 nV/rtHz (3 seeds): [101.9 103.1 102.9] dB
+resistor floor 8kT(Rin+Rdac): 21.23 nV/rtHz, 3.00 uV in 20 kHz

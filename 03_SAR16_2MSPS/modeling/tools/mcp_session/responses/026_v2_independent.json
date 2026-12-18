@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "SAR16 ready. P=sar16_config('target'); R=run_sar16(P,'demo');\nv2/static_descending_final: 243.91 s; corrected reverse 0, weighted reverse 76, unobserved 1, projected 897, recovered 0\nv2/chip_20261020_dynamic: 36.19 s, corrected SNDR 93.347 dB, SFDR 102.719 dBc, weight SEM 0.00320 LSB\nv2/chip_20261020_static: 247.34 s; corrected reverse 0, weighted reverse 78, unobserved 4, projected 786, recovered 22\nv2/chip_20261021_dynamic: 35.93 s, corrected SNDR 93.398 dB, SFDR 102.827 dBc, weight SEM 0.00316 LSB\nv2/chip_20261021_static: 253.85 s; corrected reverse 0, weighted reverse 21, unobserved 4, projected 643, recovered 2\n  包含以下字段的 2x1 struct 数组:\n\n    chip_seed\n    SNDR_dB\n    maximum_SEM_LSB\n    static_backsteps\n    weighted_backsteps\n    unobserved_codes_at_grid\n\n"
+    }
+  ]
+}

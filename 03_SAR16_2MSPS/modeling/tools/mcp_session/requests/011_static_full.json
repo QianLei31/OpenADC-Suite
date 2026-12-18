@@ -1,0 +1,1 @@
+{"params": {"name": "evaluate_matlab_code", "arguments": {"code": "static_sar16(fullfile(pwd,'results','target_M4096_900k_8192.mat'),8);", "project_path": "E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink"}}}

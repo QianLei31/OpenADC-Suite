@@ -1,0 +1,353 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/fast_bootstrap_terminal_stress_604fc2105b/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+VEN enb 0 PULSE(1.8 0 20n 500p 500p 9.765625e-08 1.953125e-07)
+Vin1_0 in1_0 0 0.7
+XBS1_0 vdd 0 enb in1_0 out1_0 boot_switch
+CH1_0 out1_0 vcm 20p
+RH1_0 out1_0 vcm 100G noisy=0
+Vin1_1 in1_1 0 0.9
+XBS1_1 vdd 0 enb in1_1 out1_1 boot_switch
+CH1_1 out1_1 vcm 20p
+RH1_1 out1_1 vcm 100G noisy=0
+Vin1_2 in1_2 0 1.1
+XBS1_2 vdd 0 enb in1_2 out1_2 boot_switch
+CH1_2 out1_2 vcm 20p
+RH1_2 out1_2 vcm 100G noisy=0
+Vin2_0 in2_0 0 0.7
+XBS2_0 vdd 0 enb in2_0 out2_0 boot_switch2
+CH2_0 out2_0 vcm 2p
+RH2_0 out2_0 vcm 100G noisy=0
+Vin2_1 in2_1 0 0.9
+XBS2_1 vdd 0 enb in2_1 out2_1 boot_switch2
+CH2_1 out2_1 vcm 2p
+RH2_1 out2_1 vcm 100G noisy=0
+Vin2_2 in2_2 0 1.1
+XBS2_2 vdd 0 enb in2_2 out2_2 boot_switch2
+CH2_2 out2_2 vcm 2p
+RH2_2 out2_2 vcm 100G noisy=0
+Vin3_0 in3_0 0 0.7
+XBS3_0 vdd 0 enb in3_0 out3_0 boot_switch3
+CH3_0 out3_0 vcm 0.5p
+RH3_0 out3_0 vcm 100G noisy=0
+Vin3_1 in3_1 0 0.9
+XBS3_1 vdd 0 enb in3_1 out3_1 boot_switch3
+CH3_1 out3_1 vcm 0.5p
+RH3_1 out3_1 vcm 100G noisy=0
+Vin3_2 in3_2 0 1.1
+XBS3_2 vdd 0 enb in3_2 out3_2 boot_switch3
+CH3_2 out3_2 vcm 0.5p
+RH3_2 out3_2 vcm 100G noisy=0
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+tran 200p 1.8u 0 1n
+let stress0=v(xbs1_0.gb)-v(in1_0)
+let stress1=v(xbs1_0.gb)-v(out1_0)
+let stress2=v(out1_0)-v(in1_0)
+let stress3=v(enb)-0
+let stress4=v(enb)-v(xbs1_0.xdrv.clk_internal)
+let stress5=v(xbs1_0.xdrv.clk_internal)-0
+let stress6=v(enb)-v(vdd)
+let stress7=v(enb)-v(xbs1_0.xdrv.clk_internal)
+let stress8=v(xbs1_0.xdrv.clk_internal)-v(vdd)
+let stress9=v(enb)-0
+let stress10=v(enb)-v(xbs1_0.xdrv.bootstrap_bottom)
+let stress11=v(xbs1_0.xdrv.bootstrap_bottom)-0
+let stress12=v(xbs1_0.xdrv.clk_internal)-v(vdd)
+let stress13=v(xbs1_0.xdrv.clk_internal)-v(xbs1_0.xdrv.gate_control)
+let stress14=v(xbs1_0.xdrv.gate_control)-v(vdd)
+let stress15=v(xbs1_0.gb)-v(xbs1_0.xdrv.bootstrap_top)
+let stress16=v(xbs1_0.gb)-v(vdd)
+let stress17=v(vdd)-v(xbs1_0.xdrv.bootstrap_top)
+let stress18=v(xbs1_0.xdrv.clk_internal)-v(xbs1_0.gb)
+let stress19=v(xbs1_0.xdrv.clk_internal)-v(vdd)
+let stress20=v(vdd)-v(xbs1_0.gb)
+let stress21=v(xbs1_0.xdrv.clk_internal)-v(xbs1_0.xdrv.bootstrap_bottom)
+let stress22=v(xbs1_0.xdrv.clk_internal)-v(xbs1_0.xdrv.gate_control)
+let stress23=v(xbs1_0.xdrv.gate_control)-v(xbs1_0.xdrv.bootstrap_bottom)
+let stress24=v(xbs1_0.xdrv.gate_control)-v(xbs1_0.xdrv.bootstrap_top)
+let stress25=v(xbs1_0.xdrv.gate_control)-v(xbs1_0.gb)
+let stress26=v(xbs1_0.gb)-v(xbs1_0.xdrv.bootstrap_top)
+let stress27=v(xbs1_0.gb)-v(in1_0)
+let stress28=v(xbs1_0.gb)-v(xbs1_0.xdrv.bootstrap_bottom)
+let stress29=v(xbs1_0.xdrv.bootstrap_bottom)-v(in1_0)
+let stress30=v(vdd)-v(xbs1_0.xdrv.clk_internal)
+let stress31=v(vdd)-v(xbs1_0.gb)
+let stress32=v(xbs1_0.gb)-v(xbs1_0.xdrv.clk_internal)
+let stress33=v(xbs1_1.gb)-v(in1_1)
+let stress34=v(xbs1_1.gb)-v(out1_1)
+let stress35=v(out1_1)-v(in1_1)
+let stress36=v(enb)-0
+let stress37=v(enb)-v(xbs1_1.xdrv.clk_internal)
+let stress38=v(xbs1_1.xdrv.clk_internal)-0
+let stress39=v(enb)-v(vdd)
+let stress40=v(enb)-v(xbs1_1.xdrv.clk_internal)
+let stress41=v(xbs1_1.xdrv.clk_internal)-v(vdd)
+let stress42=v(enb)-0
+let stress43=v(enb)-v(xbs1_1.xdrv.bootstrap_bottom)
+let stress44=v(xbs1_1.xdrv.bootstrap_bottom)-0
+let stress45=v(xbs1_1.xdrv.clk_internal)-v(vdd)
+let stress46=v(xbs1_1.xdrv.clk_internal)-v(xbs1_1.xdrv.gate_control)
+let stress47=v(xbs1_1.xdrv.gate_control)-v(vdd)
+let stress48=v(xbs1_1.gb)-v(xbs1_1.xdrv.bootstrap_top)
+let stress49=v(xbs1_1.gb)-v(vdd)
+let stress50=v(vdd)-v(xbs1_1.xdrv.bootstrap_top)
+let stress51=v(xbs1_1.xdrv.clk_internal)-v(xbs1_1.gb)
+let stress52=v(xbs1_1.xdrv.clk_internal)-v(vdd)
+let stress53=v(vdd)-v(xbs1_1.gb)
+let stress54=v(xbs1_1.xdrv.clk_internal)-v(xbs1_1.xdrv.bootstrap_bottom)
+let stress55=v(xbs1_1.xdrv.clk_internal)-v(xbs1_1.xdrv.gate_control)
+let stress56=v(xbs1_1.xdrv.gate_control)-v(xbs1_1.xdrv.bootstrap_bottom)
+let stress57=v(xbs1_1.xdrv.gate_control)-v(xbs1_1.xdrv.bootstrap_top)
+let stress58=v(xbs1_1.xdrv.gate_control)-v(xbs1_1.gb)
+let stress59=v(xbs1_1.gb)-v(xbs1_1.xdrv.bootstrap_top)
+let stress60=v(xbs1_1.gb)-v(in1_1)
+let stress61=v(xbs1_1.gb)-v(xbs1_1.xdrv.bootstrap_bottom)
+let stress62=v(xbs1_1.xdrv.bootstrap_bottom)-v(in1_1)
+let stress63=v(vdd)-v(xbs1_1.xdrv.clk_internal)
+let stress64=v(vdd)-v(xbs1_1.gb)
+let stress65=v(xbs1_1.gb)-v(xbs1_1.xdrv.clk_internal)
+let stress66=v(xbs1_2.gb)-v(in1_2)
+let stress67=v(xbs1_2.gb)-v(out1_2)
+let stress68=v(out1_2)-v(in1_2)
+let stress69=v(enb)-0
+let stress70=v(enb)-v(xbs1_2.xdrv.clk_internal)
+let stress71=v(xbs1_2.xdrv.clk_internal)-0
+let stress72=v(enb)-v(vdd)
+let stress73=v(enb)-v(xbs1_2.xdrv.clk_internal)
+let stress74=v(xbs1_2.xdrv.clk_internal)-v(vdd)
+let stress75=v(enb)-0
+let stress76=v(enb)-v(xbs1_2.xdrv.bootstrap_bottom)
+let stress77=v(xbs1_2.xdrv.bootstrap_bottom)-0
+let stress78=v(xbs1_2.xdrv.clk_internal)-v(vdd)
+let stress79=v(xbs1_2.xdrv.clk_internal)-v(xbs1_2.xdrv.gate_control)
+let stress80=v(xbs1_2.xdrv.gate_control)-v(vdd)
+let stress81=v(xbs1_2.gb)-v(xbs1_2.xdrv.bootstrap_top)
+let stress82=v(xbs1_2.gb)-v(vdd)
+let stress83=v(vdd)-v(xbs1_2.xdrv.bootstrap_top)
+let stress84=v(xbs1_2.xdrv.clk_internal)-v(xbs1_2.gb)
+let stress85=v(xbs1_2.xdrv.clk_internal)-v(vdd)
+let stress86=v(vdd)-v(xbs1_2.gb)
+let stress87=v(xbs1_2.xdrv.clk_internal)-v(xbs1_2.xdrv.bootstrap_bottom)
+let stress88=v(xbs1_2.xdrv.clk_internal)-v(xbs1_2.xdrv.gate_control)
+let stress89=v(xbs1_2.xdrv.gate_control)-v(xbs1_2.xdrv.bootstrap_bottom)
+let stress90=v(xbs1_2.xdrv.gate_control)-v(xbs1_2.xdrv.bootstrap_top)
+let stress91=v(xbs1_2.xdrv.gate_control)-v(xbs1_2.gb)
+let stress92=v(xbs1_2.gb)-v(xbs1_2.xdrv.bootstrap_top)
+let stress93=v(xbs1_2.gb)-v(in1_2)
+let stress94=v(xbs1_2.gb)-v(xbs1_2.xdrv.bootstrap_bottom)
+let stress95=v(xbs1_2.xdrv.bootstrap_bottom)-v(in1_2)
+let stress96=v(vdd)-v(xbs1_2.xdrv.clk_internal)
+let stress97=v(vdd)-v(xbs1_2.gb)
+let stress98=v(xbs1_2.gb)-v(xbs1_2.xdrv.clk_internal)
+let stress99=v(xbs2_0.gb)-v(in2_0)
+let stress100=v(xbs2_0.gb)-v(out2_0)
+let stress101=v(out2_0)-v(in2_0)
+let stress102=v(enb)-0
+let stress103=v(enb)-v(xbs2_0.xdrv.clk_internal)
+let stress104=v(xbs2_0.xdrv.clk_internal)-0
+let stress105=v(enb)-v(vdd)
+let stress106=v(enb)-v(xbs2_0.xdrv.clk_internal)
+let stress107=v(xbs2_0.xdrv.clk_internal)-v(vdd)
+let stress108=v(enb)-0
+let stress109=v(enb)-v(xbs2_0.xdrv.bootstrap_bottom)
+let stress110=v(xbs2_0.xdrv.bootstrap_bottom)-0
+let stress111=v(xbs2_0.xdrv.clk_internal)-v(vdd)
+let stress112=v(xbs2_0.xdrv.clk_internal)-v(xbs2_0.xdrv.gate_control)
+let stress113=v(xbs2_0.xdrv.gate_control)-v(vdd)
+let stress114=v(xbs2_0.gb)-v(xbs2_0.xdrv.bootstrap_top)
+let stress115=v(xbs2_0.gb)-v(vdd)
+let stress116=v(vdd)-v(xbs2_0.xdrv.bootstrap_top)
+let stress117=v(xbs2_0.xdrv.clk_internal)-v(xbs2_0.gb)
+let stress118=v(xbs2_0.xdrv.clk_internal)-v(vdd)
+let stress119=v(vdd)-v(xbs2_0.gb)
+let stress120=v(xbs2_0.xdrv.clk_internal)-v(xbs2_0.xdrv.bootstrap_bottom)
+let stress121=v(xbs2_0.xdrv.clk_internal)-v(xbs2_0.xdrv.gate_control)
+let stress122=v(xbs2_0.xdrv.gate_control)-v(xbs2_0.xdrv.bootstrap_bottom)
+let stress123=v(xbs2_0.xdrv.gate_control)-v(xbs2_0.xdrv.bootstrap_top)
+let stress124=v(xbs2_0.xdrv.gate_control)-v(xbs2_0.gb)
+let stress125=v(xbs2_0.gb)-v(xbs2_0.xdrv.bootstrap_top)
+let stress126=v(xbs2_0.gb)-v(in2_0)
+let stress127=v(xbs2_0.gb)-v(xbs2_0.xdrv.bootstrap_bottom)
+let stress128=v(xbs2_0.xdrv.bootstrap_bottom)-v(in2_0)
+let stress129=v(vdd)-v(xbs2_0.xdrv.clk_internal)
+let stress130=v(vdd)-v(xbs2_0.gb)
+let stress131=v(xbs2_0.gb)-v(xbs2_0.xdrv.clk_internal)
+let stress132=v(xbs2_1.gb)-v(in2_1)
+let stress133=v(xbs2_1.gb)-v(out2_1)
+let stress134=v(out2_1)-v(in2_1)
+let stress135=v(enb)-0
+let stress136=v(enb)-v(xbs2_1.xdrv.clk_internal)
+let stress137=v(xbs2_1.xdrv.clk_internal)-0
+let stress138=v(enb)-v(vdd)
+let stress139=v(enb)-v(xbs2_1.xdrv.clk_internal)
+let stress140=v(xbs2_1.xdrv.clk_internal)-v(vdd)
+let stress141=v(enb)-0
+let stress142=v(enb)-v(xbs2_1.xdrv.bootstrap_bottom)
+let stress143=v(xbs2_1.xdrv.bootstrap_bottom)-0
+let stress144=v(xbs2_1.xdrv.clk_internal)-v(vdd)
+let stress145=v(xbs2_1.xdrv.clk_internal)-v(xbs2_1.xdrv.gate_control)
+let stress146=v(xbs2_1.xdrv.gate_control)-v(vdd)
+let stress147=v(xbs2_1.gb)-v(xbs2_1.xdrv.bootstrap_top)
+let stress148=v(xbs2_1.gb)-v(vdd)
+let stress149=v(vdd)-v(xbs2_1.xdrv.bootstrap_top)
+let stress150=v(xbs2_1.xdrv.clk_internal)-v(xbs2_1.gb)
+let stress151=v(xbs2_1.xdrv.clk_internal)-v(vdd)
+let stress152=v(vdd)-v(xbs2_1.gb)
+let stress153=v(xbs2_1.xdrv.clk_internal)-v(xbs2_1.xdrv.bootstrap_bottom)
+let stress154=v(xbs2_1.xdrv.clk_internal)-v(xbs2_1.xdrv.gate_control)
+let stress155=v(xbs2_1.xdrv.gate_control)-v(xbs2_1.xdrv.bootstrap_bottom)
+let stress156=v(xbs2_1.xdrv.gate_control)-v(xbs2_1.xdrv.bootstrap_top)
+let stress157=v(xbs2_1.xdrv.gate_control)-v(xbs2_1.gb)
+let stress158=v(xbs2_1.gb)-v(xbs2_1.xdrv.bootstrap_top)
+let stress159=v(xbs2_1.gb)-v(in2_1)
+let stress160=v(xbs2_1.gb)-v(xbs2_1.xdrv.bootstrap_bottom)
+let stress161=v(xbs2_1.xdrv.bootstrap_bottom)-v(in2_1)
+let stress162=v(vdd)-v(xbs2_1.xdrv.clk_internal)
+let stress163=v(vdd)-v(xbs2_1.gb)
+let stress164=v(xbs2_1.gb)-v(xbs2_1.xdrv.clk_internal)
+let stress165=v(xbs2_2.gb)-v(in2_2)
+let stress166=v(xbs2_2.gb)-v(out2_2)
+let stress167=v(out2_2)-v(in2_2)
+let stress168=v(enb)-0
+let stress169=v(enb)-v(xbs2_2.xdrv.clk_internal)
+let stress170=v(xbs2_2.xdrv.clk_internal)-0
+let stress171=v(enb)-v(vdd)
+let stress172=v(enb)-v(xbs2_2.xdrv.clk_internal)
+let stress173=v(xbs2_2.xdrv.clk_internal)-v(vdd)
+let stress174=v(enb)-0
+let stress175=v(enb)-v(xbs2_2.xdrv.bootstrap_bottom)
+let stress176=v(xbs2_2.xdrv.bootstrap_bottom)-0
+let stress177=v(xbs2_2.xdrv.clk_internal)-v(vdd)
+let stress178=v(xbs2_2.xdrv.clk_internal)-v(xbs2_2.xdrv.gate_control)
+let stress179=v(xbs2_2.xdrv.gate_control)-v(vdd)
+let stress180=v(xbs2_2.gb)-v(xbs2_2.xdrv.bootstrap_top)
+let stress181=v(xbs2_2.gb)-v(vdd)
+let stress182=v(vdd)-v(xbs2_2.xdrv.bootstrap_top)
+let stress183=v(xbs2_2.xdrv.clk_internal)-v(xbs2_2.gb)
+let stress184=v(xbs2_2.xdrv.clk_internal)-v(vdd)
+let stress185=v(vdd)-v(xbs2_2.gb)
+let stress186=v(xbs2_2.xdrv.clk_internal)-v(xbs2_2.xdrv.bootstrap_bottom)
+let stress187=v(xbs2_2.xdrv.clk_internal)-v(xbs2_2.xdrv.gate_control)
+let stress188=v(xbs2_2.xdrv.gate_control)-v(xbs2_2.xdrv.bootstrap_bottom)
+let stress189=v(xbs2_2.xdrv.gate_control)-v(xbs2_2.xdrv.bootstrap_top)
+let stress190=v(xbs2_2.xdrv.gate_control)-v(xbs2_2.gb)
+let stress191=v(xbs2_2.gb)-v(xbs2_2.xdrv.bootstrap_top)
+let stress192=v(xbs2_2.gb)-v(in2_2)
+let stress193=v(xbs2_2.gb)-v(xbs2_2.xdrv.bootstrap_bottom)
+let stress194=v(xbs2_2.xdrv.bootstrap_bottom)-v(in2_2)
+let stress195=v(vdd)-v(xbs2_2.xdrv.clk_internal)
+let stress196=v(vdd)-v(xbs2_2.gb)
+let stress197=v(xbs2_2.gb)-v(xbs2_2.xdrv.clk_internal)
+let stress198=v(xbs3_0.gb)-v(in3_0)
+let stress199=v(xbs3_0.gb)-v(out3_0)
+let stress200=v(out3_0)-v(in3_0)
+let stress201=v(enb)-0
+let stress202=v(enb)-v(xbs3_0.xdrv.clk_internal)
+let stress203=v(xbs3_0.xdrv.clk_internal)-0
+let stress204=v(enb)-v(vdd)
+let stress205=v(enb)-v(xbs3_0.xdrv.clk_internal)
+let stress206=v(xbs3_0.xdrv.clk_internal)-v(vdd)
+let stress207=v(enb)-0
+let stress208=v(enb)-v(xbs3_0.xdrv.bootstrap_bottom)
+let stress209=v(xbs3_0.xdrv.bootstrap_bottom)-0
+let stress210=v(xbs3_0.xdrv.clk_internal)-v(vdd)
+let stress211=v(xbs3_0.xdrv.clk_internal)-v(xbs3_0.xdrv.gate_control)
+let stress212=v(xbs3_0.xdrv.gate_control)-v(vdd)
+let stress213=v(xbs3_0.gb)-v(xbs3_0.xdrv.bootstrap_top)
+let stress214=v(xbs3_0.gb)-v(vdd)
+let stress215=v(vdd)-v(xbs3_0.xdrv.bootstrap_top)
+let stress216=v(xbs3_0.xdrv.clk_internal)-v(xbs3_0.gb)
+let stress217=v(xbs3_0.xdrv.clk_internal)-v(vdd)
+let stress218=v(vdd)-v(xbs3_0.gb)
+let stress219=v(xbs3_0.xdrv.clk_internal)-v(xbs3_0.xdrv.bootstrap_bottom)
+let stress220=v(xbs3_0.xdrv.clk_internal)-v(xbs3_0.xdrv.gate_control)
+let stress221=v(xbs3_0.xdrv.gate_control)-v(xbs3_0.xdrv.bootstrap_bottom)
+let stress222=v(xbs3_0.xdrv.gate_control)-v(xbs3_0.xdrv.bootstrap_top)
+let stress223=v(xbs3_0.xdrv.gate_control)-v(xbs3_0.gb)
+let stress224=v(xbs3_0.gb)-v(xbs3_0.xdrv.bootstrap_top)
+let stress225=v(xbs3_0.gb)-v(in3_0)
+let stress226=v(xbs3_0.gb)-v(xbs3_0.xdrv.bootstrap_bottom)
+let stress227=v(xbs3_0.xdrv.bootstrap_bottom)-v(in3_0)
+let stress228=v(vdd)-v(xbs3_0.xdrv.clk_internal)
+let stress229=v(vdd)-v(xbs3_0.gb)
+let stress230=v(xbs3_0.gb)-v(xbs3_0.xdrv.clk_internal)
+let stress231=v(xbs3_1.gb)-v(in3_1)
+let stress232=v(xbs3_1.gb)-v(out3_1)
+let stress233=v(out3_1)-v(in3_1)
+let stress234=v(enb)-0
+let stress235=v(enb)-v(xbs3_1.xdrv.clk_internal)
+let stress236=v(xbs3_1.xdrv.clk_internal)-0
+let stress237=v(enb)-v(vdd)
+let stress238=v(enb)-v(xbs3_1.xdrv.clk_internal)
+let stress239=v(xbs3_1.xdrv.clk_internal)-v(vdd)
+let stress240=v(enb)-0
+let stress241=v(enb)-v(xbs3_1.xdrv.bootstrap_bottom)
+let stress242=v(xbs3_1.xdrv.bootstrap_bottom)-0
+let stress243=v(xbs3_1.xdrv.clk_internal)-v(vdd)
+let stress244=v(xbs3_1.xdrv.clk_internal)-v(xbs3_1.xdrv.gate_control)
+let stress245=v(xbs3_1.xdrv.gate_control)-v(vdd)
+let stress246=v(xbs3_1.gb)-v(xbs3_1.xdrv.bootstrap_top)
+let stress247=v(xbs3_1.gb)-v(vdd)
+let stress248=v(vdd)-v(xbs3_1.xdrv.bootstrap_top)
+let stress249=v(xbs3_1.xdrv.clk_internal)-v(xbs3_1.gb)
+let stress250=v(xbs3_1.xdrv.clk_internal)-v(vdd)
+let stress251=v(vdd)-v(xbs3_1.gb)
+let stress252=v(xbs3_1.xdrv.clk_internal)-v(xbs3_1.xdrv.bootstrap_bottom)
+let stress253=v(xbs3_1.xdrv.clk_internal)-v(xbs3_1.xdrv.gate_control)
+let stress254=v(xbs3_1.xdrv.gate_control)-v(xbs3_1.xdrv.bootstrap_bottom)
+let stress255=v(xbs3_1.xdrv.gate_control)-v(xbs3_1.xdrv.bootstrap_top)
+let stress256=v(xbs3_1.xdrv.gate_control)-v(xbs3_1.gb)
+let stress257=v(xbs3_1.gb)-v(xbs3_1.xdrv.bootstrap_top)
+let stress258=v(xbs3_1.gb)-v(in3_1)
+let stress259=v(xbs3_1.gb)-v(xbs3_1.xdrv.bootstrap_bottom)
+let stress260=v(xbs3_1.xdrv.bootstrap_bottom)-v(in3_1)
+let stress261=v(vdd)-v(xbs3_1.xdrv.clk_internal)
+let stress262=v(vdd)-v(xbs3_1.gb)
+let stress263=v(xbs3_1.gb)-v(xbs3_1.xdrv.clk_internal)
+let stress264=v(xbs3_2.gb)-v(in3_2)
+let stress265=v(xbs3_2.gb)-v(out3_2)
+let stress266=v(out3_2)-v(in3_2)
+let stress267=v(enb)-0
+let stress268=v(enb)-v(xbs3_2.xdrv.clk_internal)
+let stress269=v(xbs3_2.xdrv.clk_internal)-0
+let stress270=v(enb)-v(vdd)
+let stress271=v(enb)-v(xbs3_2.xdrv.clk_internal)
+let stress272=v(xbs3_2.xdrv.clk_internal)-v(vdd)
+let stress273=v(enb)-0
+let stress274=v(enb)-v(xbs3_2.xdrv.bootstrap_bottom)
+let stress275=v(xbs3_2.xdrv.bootstrap_bottom)-0
+let stress276=v(xbs3_2.xdrv.clk_internal)-v(vdd)
+let stress277=v(xbs3_2.xdrv.clk_internal)-v(xbs3_2.xdrv.gate_control)
+let stress278=v(xbs3_2.xdrv.gate_control)-v(vdd)
+let stress279=v(xbs3_2.gb)-v(xbs3_2.xdrv.bootstrap_top)
+let stress280=v(xbs3_2.gb)-v(vdd)
+let stress281=v(vdd)-v(xbs3_2.xdrv.bootstrap_top)
+let stress282=v(xbs3_2.xdrv.clk_internal)-v(xbs3_2.gb)
+let stress283=v(xbs3_2.xdrv.clk_internal)-v(vdd)
+let stress284=v(vdd)-v(xbs3_2.gb)
+let stress285=v(xbs3_2.xdrv.clk_internal)-v(xbs3_2.xdrv.bootstrap_bottom)
+let stress286=v(xbs3_2.xdrv.clk_internal)-v(xbs3_2.xdrv.gate_control)
+let stress287=v(xbs3_2.xdrv.gate_control)-v(xbs3_2.xdrv.bootstrap_bottom)
+let stress288=v(xbs3_2.xdrv.gate_control)-v(xbs3_2.xdrv.bootstrap_top)
+let stress289=v(xbs3_2.xdrv.gate_control)-v(xbs3_2.gb)
+let stress290=v(xbs3_2.gb)-v(xbs3_2.xdrv.bootstrap_top)
+let stress291=v(xbs3_2.gb)-v(in3_2)
+let stress292=v(xbs3_2.gb)-v(xbs3_2.xdrv.bootstrap_bottom)
+let stress293=v(xbs3_2.xdrv.bootstrap_bottom)-v(in3_2)
+let stress294=v(vdd)-v(xbs3_2.xdrv.clk_internal)
+let stress295=v(vdd)-v(xbs3_2.gb)
+let stress296=v(xbs3_2.gb)-v(xbs3_2.xdrv.clk_internal)
+wrdata stress.dat stress0 stress1 stress2 stress3 stress4 stress5 stress6 stress7 stress8 stress9 stress10 stress11 stress12 stress13 stress14 stress15 stress16 stress17 stress18 stress19 stress20 stress21 stress22 stress23 stress24 stress25 stress26 stress27 stress28 stress29 stress30 stress31 stress32 stress33 stress34 stress35 stress36 stress37 stress38 stress39 stress40 stress41 stress42 stress43 stress44 stress45 stress46 stress47 stress48 stress49 stress50 stress51 stress52 stress53 stress54 stress55 stress56 stress57 stress58 stress59 stress60 stress61 stress62 stress63 stress64 stress65 stress66 stress67 stress68 stress69 stress70 stress71 stress72 stress73 stress74 stress75 stress76 stress77 stress78 stress79 stress80 stress81 stress82 stress83 stress84 stress85 stress86 stress87 stress88 stress89 stress90 stress91 stress92 stress93 stress94 stress95 stress96 stress97 stress98 stress99 stress100 stress101 stress102 stress103 stress104 stress105 stress106 stress107 stress108 stress109 stress110 stress111 stress112 stress113 stress114 stress115 stress116 stress117 stress118 stress119 stress120 stress121 stress122 stress123 stress124 stress125 stress126 stress127 stress128 stress129 stress130 stress131 stress132 stress133 stress134 stress135 stress136 stress137 stress138 stress139 stress140 stress141 stress142 stress143 stress144 stress145 stress146 stress147 stress148 stress149 stress150 stress151 stress152 stress153 stress154 stress155 stress156 stress157 stress158 stress159 stress160 stress161 stress162 stress163 stress164 stress165 stress166 stress167 stress168 stress169 stress170 stress171 stress172 stress173 stress174 stress175 stress176 stress177 stress178 stress179 stress180 stress181 stress182 stress183 stress184 stress185 stress186 stress187 stress188 stress189 stress190 stress191 stress192 stress193 stress194 stress195 stress196 stress197 stress198 stress199 stress200 stress201 stress202 stress203 stress204 stress205 stress206 stress207 stress208 stress209 stress210 stress211 stress212 stress213 stress214 stress215 stress216 stress217 stress218 stress219 stress220 stress221 stress222 stress223 stress224 stress225 stress226 stress227 stress228 stress229 stress230 stress231 stress232 stress233 stress234 stress235 stress236 stress237 stress238 stress239 stress240 stress241 stress242 stress243 stress244 stress245 stress246 stress247 stress248 stress249 stress250 stress251 stress252 stress253 stress254 stress255 stress256 stress257 stress258 stress259 stress260 stress261 stress262 stress263 stress264 stress265 stress266 stress267 stress268 stress269 stress270 stress271 stress272 stress273 stress274 stress275 stress276 stress277 stress278 stress279 stress280 stress281 stress282 stress283 stress284 stress285 stress286 stress287 stress288 stress289 stress290 stress291 stress292 stress293 stress294 stress295 stress296
+quit
+.endc
+.end

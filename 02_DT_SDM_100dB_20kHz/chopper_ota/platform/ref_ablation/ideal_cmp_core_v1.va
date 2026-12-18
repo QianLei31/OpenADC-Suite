@@ -1,0 +1,18 @@
+`include "constants.vams"
+`include "disciplines.vams"
+module ideal_cmp_core_v1(clk,sp,sn,rp,rn,op,on,vdd,vss);
+inout clk,sp,sn,rp,rn,op,on,vdd,vss;
+electrical clk,sp,sn,rp,rn,op,on,vdd,vss;
+parameter real td=1n, tr=100p;
+integer bp,bn;
+analog begin
+ @(initial_step) begin bp=1; bn=1; end
+ @(cross(V(clk,vss)-0.9,+1)) begin
+  if (V(sp,sn)>=V(rp,rn)) begin bp=1; bn=0; end
+  else begin bp=0; bn=1; end
+ end
+ @(cross(V(clk,vss)-0.9,-1)) begin bp=1; bn=1; end
+ V(op,vss) <+ V(vdd,vss)*transition(bp,td,tr,tr);
+ V(on,vss) <+ V(vdd,vss)*transition(bn,td,tr,tr);
+end
+endmodule

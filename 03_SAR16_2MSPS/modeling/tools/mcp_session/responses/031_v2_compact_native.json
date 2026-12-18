@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "错误使用 static_sar16_v2\n无法在快速加速模式下使用 LCC 编译模型 'sar16_time_domain'，请考虑改用不同编译器。有关支持的编译器版本的详细信息，请参阅\n\nhttps://www.mathworks.com/support/compilers/current_release\n\n出错 verify_sar16_native_static_v2 (第 4 行)\nS=static_sar16_v2(fullfile(base,'target_900k_final.mat'),8, ...\n\n原因:\n    错误使用 static_sar16_v2\n    Terminating build process. Current working folder (E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink) contains simulation artifacts that\n    can shadow artifacts in the folder (E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\build\\static_cache) specified by 'CacheFolder' and\n    cause unexpected errors.  Before you start a simulation, navigate to a folder that does not contain simulation artifacts."
+    }
+  ]
+}

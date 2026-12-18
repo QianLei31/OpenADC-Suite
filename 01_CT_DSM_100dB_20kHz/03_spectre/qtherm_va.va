@@ -1,0 +1,27 @@
+`include "constants.vams"
+`include "disciplines.vams"
+// Ideal sampled 3-bit quantizer with logic outputs for the transistor DWA:
+// thermometer q1..q7 (q_k = [y > (2k-8) vref/7]) and binary b2 b1 b0 of the count,
+// sampled at n/fs, 1.8 V levels, edges tr.
+module qtherm_va(sp, sn, q1, q2, q3, q4, q5, q6, q7, b2, b1, b0);
+inout sp, sn, q1, q2, q3, q4, q5, q6, q7, b2, b1, b0;
+electrical sp, sn, q1, q2, q3, q4, q5, q6, q7, b2, b1, b0;
+parameter real fs = 5.12e6, vref = 0.8, vdd = 1.8, tr = 50p;
+integer c, t1, t2, t3, t4, t5, t6, t7;
+real y;
+analog begin
+  @(initial_step) begin c = 4; t1 = 1; t2 = 1; t3 = 1; t4 = 1; t5 = 0; t6 = 0; t7 = 0; end
+  @(timer(1/fs, 1/fs)) begin
+    y = V(sp, sn);
+    t1 = (y > -6*vref/7); t2 = (y > -4*vref/7); t3 = (y > -2*vref/7); t4 = (y > 0);
+    t5 = (y > 2*vref/7); t6 = (y > 4*vref/7); t7 = (y > 6*vref/7);
+    c = t1 + t2 + t3 + t4 + t5 + t6 + t7;
+  end
+  V(q1) <+ vdd*transition(t1, 0, tr, tr); V(q2) <+ vdd*transition(t2, 0, tr, tr);
+  V(q3) <+ vdd*transition(t3, 0, tr, tr); V(q4) <+ vdd*transition(t4, 0, tr, tr);
+  V(q5) <+ vdd*transition(t5, 0, tr, tr); V(q6) <+ vdd*transition(t6, 0, tr, tr);
+  V(q7) <+ vdd*transition(t7, 0, tr, tr);
+  V(b2) <+ vdd*transition(c/4, 0, tr, tr); V(b1) <+ vdd*transition((c/2)%2, 0, tr, tr);
+  V(b0) <+ vdd*transition(c%2, 0, tr, tr);
+end
+endmodule

@@ -1,0 +1,61 @@
+* BIAS_POLARITY=PMOS
+* SDM first-integrator OTA candidate, SKY130 continuous model.
+* Adapted from local Analog Design Bench telescopic-cascode reference.
+* See provenance.json; original benchmark content is CC BY-NC 4.0.
+* Geometry numbers in um; no models or external stimuli in DUT.
+* Sky130 fully differential NMOS-input telescopic-cascode OTA
+* 50 uA into iref is the only external bias; all rails generated internally.
+.subckt ota_stage1 vss iref vdd vinn vinp vocm voutn voutp
+
+* --- NMOS bias mirror reference (iref is the NMOS gate rail) ---
+XREF iref iref vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=144 nf=4
+
+* --- Telescopic signal path ---
+XTAIL tail iref vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=489.6 nf=12
+XINP a1 vinp tail vdd sky130_fd_pr__pfet_01v8 l=1 w=489.6 nf=12
+XINN a2 vinn tail vdd sky130_fd_pr__pfet_01v8 l=1 w=489.6 nf=12
+XNCP voutn vcn a1 vdd sky130_fd_pr__pfet_01v8 l=0.7 w=109.2 nf=2
+XNCN voutp vcn a2 vdd sky130_fd_pr__pfet_01v8 l=0.7 w=109.2 nf=2
+XPCN voutn vbpc pn pn sky130_fd_pr__nfet_01v8 l=0.35 w=23.573333 nf=4
+XPCP voutp vbpc pp pp sky130_fd_pr__nfet_01v8 l=0.35 w=23.573333 nf=4
+XPTN pn vctrl vss vss sky130_fd_pr__nfet_01v8 l=1.4 w=87.04 nf=16
+XPTP pp vctrl vss vss sky130_fd_pr__nfet_01v8 l=1.4 w=87.04 nf=16
+
+* --- Input-tracking replica: srep ~ tail node voltage ---
+XR1 vss vocm srep vdd sky130_fd_pr__pfet_01v8 l=1 w=57.6 nf=2
+XT1 srep iref vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=57.6 nf=2
+
+* --- NMOS cascode gate rail: vcn = srep + I*R1 + Vgs(matched to ncasc) ---
+XPB2 vcn vbp vss vss sky130_fd_pr__nfet_01v8 l=0.7 w=5.3333333 nf=1
+XD1 vcn vcn x1 vdd sky130_fd_pr__pfet_01v8 l=0.7 w=12.84 nf=1
+R1 x1 srep 20k
+
+* --- PMOS cascode gate rail: vbpc = vdd - I*R2 - Vsg(matched to pcasc) ---
+RB2 vss x2 24k
+XDP1 vbpc vbpc x2 x2 sky130_fd_pr__nfet_01v8 l=0.35 w=2.7733333 nf=1
+XT4 vbpc iref vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=28.8 nf=1
+
+* --- PMOS mirror master rail ---
+XPM vbp vbp vss vss sky130_fd_pr__nfet_01v8 l=0.7 w=6.4 nf=1
+XT5 vbp iref vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=34.56 nf=1
+
+* --- Common-mode sense ---
+RSP voutp vcm_sense 4.7Meg
+RSN voutn vcm_sense 4.7Meg
+CSP voutp vcm_sense 150f
+CSN voutn vcm_sense 150f
+
+* --- CMFB error amplifier (load density-matched to XPTN/XPTP) ---
+XCMS dg vcm_sense cmt vdd sky130_fd_pr__pfet_01v8 l=0.5 w=14.4 nf=1
+XCMR vctrl vocm cmt vdd sky130_fd_pr__pfet_01v8 l=0.5 w=14.4 nf=1
+XCMT cmt iref vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=28.8 nf=1
+XCML dg dg vss vss sky130_fd_pr__nfet_01v8 l=1.4 w=5.12 nf=2
+XCMLO vctrl dg vss vss sky130_fd_pr__nfet_01v8 l=1.4 w=5.12 nf=2
+
+* --- CM loop Miller compensation with series zero ---
+CCP vctrl zp 390f
+RZP zp voutp 3k
+CCN vctrl zn 390f
+RZN zn voutn 3k
+
+.ends ota_stage1

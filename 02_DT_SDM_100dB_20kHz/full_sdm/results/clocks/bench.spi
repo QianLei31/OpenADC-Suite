@@ -1,0 +1,27 @@
+* Full SDM testbench: only external references, input, clock/reset.
+.lib "E:/Qoder_proj/sky130_pdk/sky130/continuous/sky130.lib.spice" tt
+.include "E:/analog_Design/sdm_100dB_20kHz/full_sdm/results/clocks/dut_snapshot.spi"
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear itl4=100
+.temp 27
+VDD vdd 0 1.8
+VCM vcm 0 0.9
+VP vp 0 1.3
+VN vn 0 0.5
+
+VCLK clk 0 PULSE(0 1.8 2n 500p 500p 9.715625e-08 1.953125e-07)
+VRST rst 0 PWL(0 1.8 500n 1.8 501n 0)
+XPH vdd 0 clk rst p1 p1b ps psb pq pqb p2 p2b p1l p1lb phases
+* Representative distributed clock-gate load, not an ideal clock replacement.
+CL1 p1 0 1p
+CL2 p2 0 2p
+CLQ pq 0 1p
+.control
+set num_threads=1
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+tran 100p 2u 0 300p
+wrdata clocks.dat v(clk) v(rst) v(p1) v(p1l) v(ps) v(pq) v(p2)
+quit
+.endc
+.end

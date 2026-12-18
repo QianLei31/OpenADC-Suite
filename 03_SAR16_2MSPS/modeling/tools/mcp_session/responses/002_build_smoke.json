@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "SAR16 ready. P=sar16_config('target'); R=run_sar16(P,'demo');\n\n错误使用 build_sar16_model>make_logger\nToWorkspace block 没有名为 'LimitDataPoints' 的参数\n\n出错 build_sar16_model (第 38 行)\nrecord=[model '/Record conversions']; make_logger(record,'frames',5,[1010 105 1200 235]);"
+    }
+  ]
+}

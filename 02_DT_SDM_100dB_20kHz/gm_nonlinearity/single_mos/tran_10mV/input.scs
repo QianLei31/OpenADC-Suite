@@ -1,0 +1,9 @@
+simulator lang=spectre
+include "../models.scs"
+opts options reltol=1e-8 vabstol=1e-11 iabstol=1e-16 temp=27 tnom=27 gmin=1e-12
+mtest (d g 0 0) shared_n_61686ed7503f85 l=(1.4999999999999999e-07) w=(1.9999999999999999e-06) nf=(1) ad=(5.7999999999999995e-13) as=(5.7999999999999995e-13) pd=(4.5800000000000002e-06) ps=(4.5800000000000002e-06) nrd=(0.07) nrs=(0.07) sa=(0) sb=(0) sd=(0) delvto=((sw_vth0_sky130_fd_pr__nfet_01v8+sw_mm_vth0_sky130_fd_pr__nfet_01v8*mismatch_factor*mc_mm_switch*0/sqrt((0.15)*(2)*(1))+sw_vth0_sky130_fd_pr__nfet_01v8_mc)*(0.008*8/(0.15)+0.992)*(0.035*7/(2)+0.965)*(0.001*56/((2)*(0.15))+0.999))
+vd (d 0) vsource dc=0.9
+vgsrc (g 0) vsource type=sine dc=0.7 ampl=0.01 freq=1000
+tran tran stop=0.005 errpreset=moderate method=gear2only maxstep=1u strobeperiod=1u strobeoutput=strobeonly
+save g d vd:p mtest:gm mtest:ids mtest:vdsat mtest:vth
+saveOptions options save=selected

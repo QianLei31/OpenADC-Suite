@@ -1,0 +1,28 @@
+{
+  "name": "shared_p_e7aa0cb56d067c",
+  "selected_bin": "pshort_model.36",
+  "bin_bounds_um": {
+    "lmin": 1.0,
+    "lmax": 2.0,
+    "wmin": 0.55,
+    "wmax": 1.0
+  },
+  "geometry_um": {
+    "l": 2.0,
+    "w": 1.0,
+    "nf": 1.0,
+    "ad": 0.29,
+    "as": 0.29,
+    "pd": 2.58,
+    "ps": 2.58
+  },
+  "instance_parameters": "l=(1.9999999999999999e-06) w=(9.9999999999999995e-07) nf=(1) ad=(2.8999999999999998e-13) as=(2.8999999999999998e-13) pd=(2.5799999999999999e-06) ps=(2.5799999999999999e-06) nrd=(0.14000000000000001) nrs=(0.14000000000000001) sa=(0) sb=(0) sd=(0) delvto=((sw_vth0_sky130_fd_pr__pfet_01v8+sw_vth0_sky130_fd_pr__pfet_01v8_mc)*(0.0230*8/(2)+0.9770)*(0.028*7/(1)+0.972)*(0.0005*56/((1)*(2))+0.9995)+sw_mm_vth0_sky130_fd_pr__pfet_01v8*mismatch_factor*mc_mm_switch*0/sqrt((2)*(1)*(1)))",
+  "symbols_used": [
+    "sw_activecd",
+    "sw_func_psd_nw_cj",
+    "sw_func_tox_lv_ratio",
+    "sw_polycd",
+    "sw_psd_nw_cj"
+  ],
+  "models_fet_sha256": "18be82d04a5a300410475eda3bb4f569b2fe092d9accdc4215ec7179b1894f18"
+}

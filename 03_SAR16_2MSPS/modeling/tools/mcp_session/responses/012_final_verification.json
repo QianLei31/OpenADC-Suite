@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "警告: The model name 'sar16_time_domain' is shadowing another name in the MATLAB workspace or path. Type \"which -all sar16_time_domain\" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.\nBuilt E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\models\\sar16_time_domain.slx\n代码生成成功。\n\n正在运行 test_sar16\n.......\n已完成 test_sar16\n__________\n\ndemo_target: 1024 codes, 20.63 s runtime; weighted SNDR 93.394 dB, SFDR 102.559 dBc; interval SNDR 93.365 dB\nmatlab_parity_final: 1.48 s, weighted SNDR 93.394 dB, SFDR 102.559 dBc, interval 93.365 dB\nsimulink_M256_900k_4096: 4096 codes, 64.51 s runtime; weighted SNDR 93.306 dB, SFDR 103.226 dBc; interval SNDR 93.319 dB\ndeterministic_dt_1ns: 1.93 s, weighted SNDR 95.755 dB, SFDR 103.063 dBc, interval 95.831 dB\ndeterministic_dt_half: 3.59 s, weighted SNDR 95.755 dB, SFDR 103.057 dBc, interval 95.832 dB\ndeterministic_dt_quarter: 6.93 s, weighted SNDR 95.755 dB, SFDR 103.057 dBc, interval 95.832 dB\n                         unit_tests_passed: 7\n                         unit_tests_failed: 0\n     Simulink_MATLAB_max_record_difference: 0\n                      trace_shows_tracking: 1\n                 Simulink_calibration_done: 1\n                   Simulink_period_error_s: 1.2347e-18\n          dt_1_to_half_sample_difference_V: 1.5351e-08\n    dt_half_to_quarter_sample_difference_V: 9.2153e-10\n           dt_1_to_half_SNDR_difference_dB: 4.7217e-04\n     dt_half_to_quarter_SNDR_difference_dB: 0\n       dt_half_to_quarter_code_differences: 0\n\n"
+    }
+  ]
+}

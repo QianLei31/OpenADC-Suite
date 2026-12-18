@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Built E:\\analog_Design\\SAR16_2MSPS_MATLAB_Simulink\\models\\sar16_time_domain.slx\n\n错误使用 run_sar16\nError due to multiple causes.\n\n原因:\n    错误使用 run_sar16\n    Data type mismatch. Output port 4 of 'sar16_time_domain/SAR analog and calibration loop/Time step engine' is a signal of 数据类型\n    'int64'. However, it is driving a signal of 数据类型 'double'.\n    错误使用 run_sar16\n    数据类型不匹配。输出 '<a href=\"matlab:sfprivate('sfOpenObjectBySSId', 'sar16_time_domain/SAR analog and calibration loop/Time step\n    engine:9')\">weights</a>' 是 数据类型 'int64' 的信号。但它在驱动 数据类型 'double' 的信号。"
+    }
+  ]
+}

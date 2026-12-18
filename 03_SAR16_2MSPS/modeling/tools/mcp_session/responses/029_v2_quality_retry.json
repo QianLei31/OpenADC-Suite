@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "failed to send request: Post \"https://localhost:31515/messageservice/json/secure\": read tcp 127.0.0.1:8082->127.0.0.1:31515: wsarecv: An existing connection was forcibly closed by the remote host."
+    }
+  ],
+  "isError": true
+}
